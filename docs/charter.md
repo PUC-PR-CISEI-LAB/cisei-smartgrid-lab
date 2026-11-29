@@ -1,10 +1,10 @@
 # Termo de Abertura da Plataforma de Pesquisa — CISEI SmartGrid Lab
 
-> **Versão:** 3.5.2
+> **Versão:** 3.6
 >
 > **Status:** homologado
 >
-> **Data:** 2026-11-03
+> **Data:** 2026-11-29
 >
 > **Plataforma:** ambiente de rede estável, configurável e orientado por dados para pesquisa aplicada em redes de comunicação destinadas a sistemas elétricos inteligentes
 >
@@ -27,6 +27,7 @@
 | 3.5        | 2026-10-14 | Consolidação das edições do documento em uma fonte pública única, mantendo suas diretrizes essenciais (como compatibilidade e autonomia), substituição da remissão privada do §1.4 e adição de duas referências: a nota conceitual do NIST (abril de 2026) e a norma ISO/IEC 42001:2023 para gestão de IA. |
 | 3.5.1      | 2026-11-02 | Homologação do Termo como fonte única de verdade, com revisões editoriais da nota metodológica, do §4.2 e do §7                                                                                                                                                                                            |
 | 3.5.2      | 2026-11-03 | Correção do §2.6: a condição regulatória deixa de ser apresentada como a única restrição alheia ao esforço próprio do laboratório e passa a ser distinguida pelo efeito sobre a declaração de disponibilidade; revisão de regência no §1.1                                                                  |
+| 3.6        | 2026-11-29 | Alinhamento do §7.1 à ordem de precedência entre artefatos, com distinção entre fontes, que prescrevem, e registros, que atestam, e com a prova determinada pelo método de verificação do critério; revisão do §7.2, que passa a definir a reserva pela natureza da informação, e não pelo artefato que a contém, distinguindo a informação que nunca se publica daquela cuja divulgação depende de autorização de seu titular |
 
 ---
 
@@ -363,15 +364,27 @@ Cargas concorrentes intensivas em processamento, memória, armazenamento ou inte
 
 ### 7.1 Relação entre Artefatos
 
-| **Nível**                 | **Questão Orientadora**                                    | **Artefato**                                     |
-| ------------------------- | ---------------------------------------------------------- | ------------------------------------------------ |
-| Orientação Permanente     | Por que a plataforma existe, até onde vai e como se avalia | o presente Termo                                 |
-| Planejamento              | O que será feito, em que ordem e sob que dependências      | Plano e decomposição do trabalho                 |
-| Especificação verificável | O que deve existir e como se verifica                      | Requisitos e critérios de aceite                 |
-| Decisão técnica           | Por que foi construído assim e o que se descartou          | Descrição de arquitetura e registros de decisão  |
-| Realização                | Com o que se configura, executa e opera                    | Código, perfis de cenário, dados e procedimentos |
-| Prova                     | O que de fato foi executado e observado                    | Execuções e evidências autenticadas              |
-| Revisão                   | O que se aprendeu e o que muda                             | Notas de revisão e publicações                   |
+Os artefatos da plataforma dividem-se em **fontes**, que prescrevem o que a plataforma deve ser e como deve ser construída, e **registros**, que organizam o trabalho ou atestam o que de fato ocorreu. As fontes organizam-se nos níveis a seguir, cuja ordem é também a ordem de precedência: quando duas fontes se contradizem, a de nível mais alto orienta a correção da outra, e os conflitos que a hierarquia não dirime são resolvidos por quem detém a decisão sobre a matéria, passando a resolução a constar da fonte mais alta entre as afetadas.
+
+| **Nível**                 | **Questão Orientadora**                                                         | **Fonte**                                                             |
+| ------------------------- | ------------------------------------------------------------------------------- | --------------------------------------------------------------------- |
+| Orientação permanente     | Por que a plataforma existe, até onde vai e como se avalia                      | o presente Termo                                                      |
+| Governança                | Quem decide, sobre o quê e com que alçada                                       | Documento de governança                                               |
+| Especificação verificável | O que deve existir e como se verifica                                           | Requisitos e critérios de aceite                                      |
+| Decisão técnica           | Por que determinada solução foi escolhida e quais alternativas foram descartadas | Registros de decisão                                                  |
+| Projeto                   | Como a solução se estrutura e por quais interfaces seus componentes interagem   | Descrição de arquitetura, contratos de interface e esquemas de dados  |
+| Dados declarativos        | Sobre quais equipamentos e sob quais condições experimentais a solução se realiza | Inventário e perfis de cenário                                        |
+| Realização                | Com o que se configura, executa e opera                                         | Código, configuração, automação e procedimentos operacionais          |
+
+Os registros situam-se fora dessa hierarquia, pois descrevem o trabalho e seus resultados, sem definir como a plataforma deve ser:
+
+| **Registro** | **Função** |
+| --- | --- |
+| Plano e decomposição do trabalho | Organizar o que será feito, em que ordem e sob que dependências |
+| Registros de execução, dados coletados e provas de verificação | Atestar o que de fato foi executado e observado, com prova proporcional ao modo pelo qual cada critério de aceite é verificado |
+| Notas de revisão e publicações | Registrar o que se aprendeu e o que deve mudar |
+
+A contradição entre um registro e uma fonte revela afastamento entre o que se prescreveu e o que se fez: corrige-se o que foi feito ou, se for a fonte que perdeu a atualidade, revê-se a fonte pelo procedimento próprio de seu nível.
 
 Este Termo é autoritativo para a orientação estratégica, o propósito, o foco, as fronteiras e os critérios permanentes da plataforma; fatos de implementação, capacidade vigente, metas operacionais e decisões técnicas permanecem autoritativos nos respectivos documentos derivados.
 
@@ -387,9 +400,9 @@ A edição corrente deste Termo é mantida exclusivamente em `cisei-smartgrid-la
 - **segurança por progressão:** maior autonomia exige evidência acumulada, limites mais claros e recuperação demonstrada;
 - **neutralidade tecnológica responsável:** componentes são substituíveis, mas sua adoção deve considerar interoperabilidade, sustentabilidade e competência disponível;
 - **aprendizagem preservada:** resultados negativos e inconclusivos também integram o patrimônio experimental quando seu método é válido;
-- **abertura por padrão, reserva justificada:** método, perfis de cenário, dados curados, resultados e limitações destinam-se à publicação; reserva-se o que, divulgado, exponha a operação a risco (endereçamento, configuração, credenciais, identificação de equipamento) ou descumpra confidencialidade com terceiro.
+- **abertura por padrão, reserva justificada:** método, perfis de cenário, dados curados, resultados e limitações destinam-se à publicação; reserva-se a informação cuja divulgação exponha a operação a risco, como credenciais, endereçamento e identificação de equipamentos, ou dependa de autorização de terceiro.
 
-A reserva é declarada como tal e não se confunde com artefato ainda não publicado por imaturidade; a classificação é feita por tipo de artefato, não caso a caso.
+A reserva recai sobre a informação, e não sobre o artefato que a contém: o artefato que inclua informação reservada é divulgado em edição que dela prescinda, ou permanece sem divulgação. Há informação que, por expor a operação a risco, não se publica em circunstância alguma, e há informação pertencente a terceiros, ou que exprime posição institucional, cuja divulgação cabe a seu titular autorizar e que, mesmo autorizada, depende ainda de decisão da plataforma. A reserva é declarada como tal e não se confunde com a situação do artefato ainda não publicado por imaturidade ou por ausência de decisão de publicação.
 
 ### 7.3 Evolução e Contenção de Entropia
 
