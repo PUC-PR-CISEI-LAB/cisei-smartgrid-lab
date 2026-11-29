@@ -61,17 +61,16 @@ reconciliação.
 
 Automação de rede pode ser organizada como um laço:
 
-```mermaid
-flowchart LR
-    O[Observar] --> A[Analisar]
-    A --> P[Planejar]
-    P --> E[Executar]
-    E --> V[Verificar]
-    V --> O
-    POL[Política e limites] --- A
-    POL --- P
-    POL --- E
-```
+<p align="center">
+  <picture class="github-mode-only">
+    <source media="(prefers-color-scheme: dark)" srcset="../../assets/img/automation-loop-dark.svg">
+    <img src="../../assets/img/automation-loop-light.svg" alt="Laço de automação: observar, analisar, planejar, executar e verificar, sob política e limites">
+  </picture>
+  <img class="obsidian-light-only" width="0" height="0" src="../../assets/img/automation-loop-light.svg" alt="Laço de automação: observar, analisar, planejar, executar e verificar, sob política e limites">
+  <img class="obsidian-dark-only" width="0" height="0" src="../../assets/img/automation-loop-dark.svg" alt="Laço de automação: observar, analisar, planejar, executar e verificar, sob política e limites">
+</p>
+
+Fonte: [_automation-loop.iuml](../../assets/src/_automation-loop.iuml)
 
 Quanto mais curta a distância entre decisão e execução, maior a necessidade de
 políticas, autorização, teste prévio, limite de impacto e reversão. Uma automação

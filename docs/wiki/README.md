@@ -11,20 +11,16 @@ sustentam seu trabalho.
 
 ## Mapa dos conceitos
 
-```mermaid
-flowchart LR
-    Q[Questão de pesquisa] --> S[Cenário experimental]
-    S --> E[Ambiente de execução]
-    E --> N[Comunicação e controle]
-    N --> O[Observabilidade]
-    O --> D[Dados e proveniência]
-    D --> A[Análise e decisão]
-    A -. nova hipótese .-> Q
+<p align="center">
+  <picture class="github-mode-only">
+    <source media="(prefers-color-scheme: dark)" srcset="../assets/img/wiki-overview-dark.svg">
+    <img src="../assets/img/wiki-overview-light.svg" alt="Mapa dos conceitos: da questão de pesquisa à análise e decisão, com segurança e autorização transversais">
+  </picture>
+  <img class="obsidian-light-only" width="0" height="0" src="../assets/img/wiki-overview-light.svg" alt="Mapa dos conceitos: da questão de pesquisa à análise e decisão, com segurança e autorização transversais">
+  <img class="obsidian-dark-only" width="0" height="0" src="../assets/img/wiki-overview-dark.svg" alt="Mapa dos conceitos: da questão de pesquisa à análise e decisão, com segurança e autorização transversais">
+</p>
 
-    SEC[Segurança e autorização] --- S
-    SEC --- N
-    SEC --- A
-```
+Fonte: [_wiki-overview.iuml](../assets/src/_wiki-overview.iuml)
 
 O fluxo não afirma que todo experimento precise de inteligência artificial ou de
 uma rede programável. Ele mostra a cadeia mínima que permite ligar uma pergunta a

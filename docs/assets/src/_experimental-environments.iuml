@@ -1,0 +1,42 @@
+' SPDX-License-Identifier: CC-BY-4.0
+' Public, sanitized overview of the CISEI SmartGrid Lab experimental model.
+' This source intentionally excludes topology, asset, addressing, and operational details.
+top to bottom direction
+skinparam linetype ortho
+skinparam nodesep 20
+skinparam ranksep 35
+skinparam padding 10
+skinparam rectangle {
+  HorizontalAlignment center
+}
+
+rectangle "<b>Pergunta de Pesquisa / Research Question</b>" as Question
+rectangle "<b>Cenário Configurável / Configurable Scenario</b>" as Scenario #OI_SKY;text:ON_ACCENT
+
+frame "<b>Ambientes Primários / Primary Environments</b>" {
+  rectangle "<b>Físico / Physical</b>\nMedição em equipamento e enlace reais\nMeasurement from real equipment and links" as Physical #OI_GREEN;text:ON_ACCENT
+  rectangle "<b>Virtual ou Emulado / Virtual or Emulated</b>\nSoftware real em ambiente controlado\nReal software in a controlled environment" as Virtual #OI_BLUE;text:FFFFFF
+  rectangle "<b>Simulado / Simulated</b>\nModelo computacional da rede\nComputational network model" as Simulated #OI_ORANGE;text:ON_ACCENT
+
+  Physical -[hidden]down-> Virtual
+  Virtual -[hidden]down-> Simulated
+}
+
+rectangle "<b>Experimento Híbrido / Hybrid Experiment</b>\nComposição declarada de dois ou mais ambientes\nDeclared composition of two or more environments" as Hybrid #OI_PURPLE;text:ON_ACCENT
+rectangle "<b>Observação Independente / Independent Observation</b>" as Observation #999999;text:ON_ACCENT
+rectangle "<b>Dados com Contexto e Proveniência</b>\nContextualized, Traceable Data" as Data #OI_VERMILION;text:ON_ACCENT
+rectangle "<b>Análise e Decisão Responsável</b>\nAnalysis and Responsible Decision-Making" as Analysis
+
+Question --> Scenario
+Scenario ..> Physical : selecione um ou mais\nselect one or more
+Scenario ..> Virtual
+Scenario ..> Simulated
+Physical --> Observation
+Virtual --> Observation
+Simulated --> Observation
+Physical ..> Hybrid : pode compor / may compose
+Virtual ..> Hybrid
+Simulated ..> Hybrid
+Hybrid --> Observation
+Observation --> Data
+Data --> Analysis

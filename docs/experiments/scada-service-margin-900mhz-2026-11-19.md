@@ -114,14 +114,16 @@ store-and-forward relays (SAF), and three remote radios (RM).
 | N3   | SAF  | 2     | 30 dB fixed attenuator, step attenuator at 0 dB |
 | N6   | RM   | 3     | Magnetic-base antenna, no attenuator            |
 
-```mermaid
-flowchart TD
-    N4["N4 — AP"] --> N2["N2 — RM (1 hop)"]
-    N4 --> N5["N5 — SAF (1 hop)"]
-    N5 --> N1["N1 — RM (2 hops)"]
-    N5 --> N3["N3 — SAF (2 hops)"]
-    N3 --> N6["N6 — RM (3 hops)"]
-```
+<p align="center">
+  <picture class="github-mode-only">
+    <source media="(prefers-color-scheme: dark)" srcset="../assets/img/t4-hop-tree-dark.svg">
+    <img src="../assets/img/t4-hop-tree-light.svg" alt="T4 hop tree: N4 access point; N2 remote at 1 hop; N5 relay at 1 hop serving N1 at 2 hops and relay N3 at 2 hops serving N6 at 3 hops">
+  </picture>
+  <img class="obsidian-light-only" width="0" height="0" src="../assets/img/t4-hop-tree-light.svg" alt="T4 hop tree: N4 access point; N2 remote at 1 hop; N5 relay at 1 hop serving N1 at 2 hops and relay N3 at 2 hops serving N6 at 3 hops">
+  <img class="obsidian-dark-only" width="0" height="0" src="../assets/img/t4-hop-tree-dark.svg" alt="T4 hop tree: N4 access point; N2 remote at 1 hop; N5 relay at 1 hop serving N1 at 2 hops and relay N3 at 2 hops serving N6 at 3 hops">
+</p>
+
+Source: [_t4-hop-tree.iuml](../assets/src/_t4-hop-tree.iuml)
 
 Per-hop margin over the sensitivity of the 1.25 Mbit/s mode (−95 dBm) at the start of the
 bench condition. The value is the average RSSI that each child reports for its parent; the

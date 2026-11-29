@@ -1,0 +1,25 @@
+' Mapa dos conceitos da base de conhecimento (wiki: README).
+left to right direction
+<style>
+document {
+  Margin 22 10 10 10
+}
+</style>
+rectangle "Questão de\npesquisa" as Q
+rectangle "Cenário\nexperimental" as S
+rectangle "Ambiente de\nexecução" as E
+rectangle "Comunicação\ne controle" as N
+rectangle "Observabilidade" as O
+rectangle "Dados e\nproveniência" as D #OI_SKY;text:ON_ACCENT
+rectangle "Análise e\ndecisão" as A
+rectangle "Segurança e\nautorização" as SEC #OI_YELLOW;text:ON_ACCENT
+Q --> S
+S --> E
+E --> N
+N --> O
+O --> D
+D --> A
+Q <.. A : nova hipótese
+SEC -- S
+SEC -- N
+SEC -- A

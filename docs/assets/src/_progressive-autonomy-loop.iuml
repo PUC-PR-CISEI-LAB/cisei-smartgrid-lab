@@ -1,0 +1,24 @@
+' Laço de autonomia com autorização, verificação e reversão
+' (wiki: intelligence/progressive-autonomy).
+left to right direction
+rectangle "Monitorar" as M
+rectangle "Analisar" as A
+rectangle "Planejar" as P
+card "Autorizar?" as U
+rectangle "Executar" as E #OI_GREEN;text:ON_ACCENT
+rectangle "Encaminhar ao humano" as H #OI_ORANGE;text:ON_ACCENT
+rectangle "Verificar" as V
+rectangle "Interromper ou reverter" as R #OI_VERMILION;text:ON_ACCENT
+rectangle "Conhecimento, política\ne evidência" as K #OI_YELLOW;text:ON_ACCENT
+M --> A
+A --> P
+P --> U
+U --> E : permitido
+U --> H : não permitido
+E --> V
+V --> M : efeito esperado
+V --> R : violação
+R --> M
+K -- A
+K -- P
+K -- U

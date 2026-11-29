@@ -15,16 +15,16 @@ references: [OECDFrascati2015, ISO17025, Wilkinson2016, W3CPROVDM, PowderComnet2
 
 ## A cadeia experimental
 
-```mermaid
-flowchart LR
-    Q[Pergunta] --> H[Hipótese]
-    H --> S[Cenário e variáveis]
-    S --> P[Plano de medição]
-    P --> X[Execução identificada]
-    X --> R[Dados e evidências]
-    R --> I[Análise]
-    I --> C[Conclusão limitada]
-```
+<p align="center">
+  <picture class="github-mode-only">
+    <source media="(prefers-color-scheme: dark)" srcset="../../assets/img/research-chain-dark.svg">
+    <img src="../../assets/img/research-chain-light.svg" alt="Cadeia experimental: pergunta, hipótese, cenário e variáveis, plano de medição, execução identificada, dados e evidências, análise e conclusão limitada">
+  </picture>
+  <img class="obsidian-light-only" width="0" height="0" src="../../assets/img/research-chain-light.svg" alt="Cadeia experimental: pergunta, hipótese, cenário e variáveis, plano de medição, execução identificada, dados e evidências, análise e conclusão limitada">
+  <img class="obsidian-dark-only" width="0" height="0" src="../../assets/img/research-chain-dark.svg" alt="Cadeia experimental: pergunta, hipótese, cenário e variáveis, plano de medição, execução identificada, dados e evidências, análise e conclusão limitada">
+</p>
+
+Fonte: [_research-chain.iuml](../../assets/src/_research-chain.iuml)
 
 Cada ligação precisa ser examinável. Se a configuração efetiva não pode ser
 associada à execução, ou se os dados não podem ser associados ao instrumento e ao
