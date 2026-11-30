@@ -1,8 +1,8 @@
 window,start_utc,end_utc,regime,note
-A,2026-11-19T12:48:00Z,2026-11-19T14:02:00Z,campaign,"Registro de erosão natural da margem do salto N5 → N3 (de cerca de 16 dB a 0 dB), corrigida depois por reaperto de conector; fora da referência."
+A,2026-11-19T12:48:00Z,2026-11-19T14:02:00Z,campaign,"Record of a natural margin erosion on hop N5 → N3 (from about 16 dB to 0 dB), later corrected by re-tightening a connector; excluded from the reference."
 B,2026-11-19T14:31:00Z,2026-11-19T15:43:00Z,campaign,
 C,2026-11-19T16:51:00Z,2026-11-19T17:40:00Z,campaign,
-R,2026-11-19T23:13:00Z,2026-11-20T11:13:00Z,idle-no-traffic,"Bancada ociosa, sem tráfego gerado; janela de referência da telemetria."
+R,2026-11-19T23:13:00Z,2026-11-20T11:13:00Z,idle-no-traffic,"Idle bench, no generated traffic; telemetry reference window."
 T,2026-11-27T12:41:00Z,2026-11-27T14:07:00Z,tx-power-sweep,"Transmit power of the depth-1 remote N2 stepped 30, 26, 23 and 20 dBm (uplink to the AP), with 10 min of load at each level; all other radios at their configured power."
 M1,2026-11-28T08:21:00Z,2026-11-28T09:31:00Z,mixed-traffic,"One-hour mixed run; metering events in forward order, one per 15-min polling step (segments M1s1–M1s4)."
 M2,2026-11-28T09:31:00Z,2026-11-28T10:40:00Z,mixed-traffic,"One-hour mixed run; metering events in forward order, one per 15-min polling step (segments M2s1–M2s4)."

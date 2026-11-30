@@ -2,7 +2,7 @@
  "dataset_id": "cisei-ssm-t4-characterization",
  "version": "0.2.0",
  "license": "CC-BY-4.0",
- "generated_at_utc": "2026-11-30T17:31:23Z",
+ "generated_at_utc": "2026-11-30T17:47:56Z",
  "windows": [
   {
    "id": "A",
@@ -64,7 +64,7 @@
   {
    "start": "2026-11-19T17:41:00Z",
    "end": "2026-11-19T20:09:00Z",
-   "reason": "Carga de um emissor elevada acima da referência; regime fora do escopo deste estudo."
+   "reason": "Load of one sender raised above the reference; regime outside the scope of this study."
   }
  ],
  "transformations": [
@@ -86,7 +86,7 @@
    "rows": null
   },
   "README.md": {
-   "sha256": "58cbf033dba2091e0b99d59292e14cbe83d7db819edd6f9f8d02a288ea478cbd",
+   "sha256": "dcdd0827f2b6f887616f3236ba43dd7e7ba4a47682d34c6c0442157d049125c0",
    "rows": null
   },
   "runs.csv": {
@@ -102,7 +102,7 @@
    "rows": 1048911
   },
   "windows.csv": {
-   "sha256": "e5187abe2e2d2ec8d1a9ad30d955de532a06f1353db2ce983592699be4f212c4",
+   "sha256": "0c95bc2e0c2e1f705a9d3783ca0826716b82b57e51d6ed59893ef4fdfe607439",
    "rows": 11
   }
  }
