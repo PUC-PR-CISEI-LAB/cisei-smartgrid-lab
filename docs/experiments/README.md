@@ -55,7 +55,7 @@ repository's access-request issue template.
 
 | Date | Report | Status |
 |---|---|---|
-| 2026-11-19 | [SCADA service dimensioning and margin in a 900 MHz FHSS relay backhaul](scada-service-margin-900mhz-2026-11-19.md) | Draft v0.4 — characterization complete; service campaigns planned |
+| 2026-11-19 | [SCADA service dimensioning and margin in a 900 MHz FHSS relay backhaul](scada-service-margin-900mhz-2026-11-19.md) | Draft v0.5 — characterization complete; backhaul telemetry under mixed traffic (dataset 0.2.0); service campaigns in progress |
 
 ## Citation
 

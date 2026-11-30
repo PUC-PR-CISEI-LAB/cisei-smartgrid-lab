@@ -1,0 +1,109 @@
+{
+ "dataset_id": "cisei-ssm-t4-characterization",
+ "version": "0.2.0",
+ "license": "CC-BY-4.0",
+ "generated_at_utc": "2026-11-30T17:31:23Z",
+ "windows": [
+  {
+   "id": "A",
+   "start": "2026-11-19T12:48:00Z",
+   "end": "2026-11-19T14:02:00Z"
+  },
+  {
+   "id": "B",
+   "start": "2026-11-19T14:31:00Z",
+   "end": "2026-11-19T15:43:00Z"
+  },
+  {
+   "id": "C",
+   "start": "2026-11-19T16:51:00Z",
+   "end": "2026-11-19T17:40:00Z"
+  },
+  {
+   "id": "R",
+   "start": "2026-11-19T23:13:00Z",
+   "end": "2026-11-20T11:13:00Z"
+  },
+  {
+   "id": "T",
+   "start": "2026-11-27T12:41:00Z",
+   "end": "2026-11-27T14:07:00Z"
+  },
+  {
+   "id": "M1",
+   "start": "2026-11-28T08:21:00Z",
+   "end": "2026-11-28T09:31:00Z"
+  },
+  {
+   "id": "M2",
+   "start": "2026-11-28T09:31:00Z",
+   "end": "2026-11-28T10:40:00Z"
+  },
+  {
+   "id": "M3",
+   "start": "2026-11-28T10:40:00Z",
+   "end": "2026-11-28T11:49:00Z"
+  },
+  {
+   "id": "M4",
+   "start": "2026-11-28T17:09:00Z",
+   "end": "2026-11-28T18:18:00Z"
+  },
+  {
+   "id": "M5",
+   "start": "2026-11-28T18:18:00Z",
+   "end": "2026-11-28T19:28:00Z"
+  },
+  {
+   "id": "R2",
+   "start": "2026-11-28T19:28:00Z",
+   "end": "2026-11-30T10:27:00Z"
+  }
+ ],
+ "withheld": [
+  {
+   "start": "2026-11-19T17:41:00Z",
+   "end": "2026-11-19T20:09:00Z",
+   "reason": "Carga de um emissor elevada acima da referência; regime fora do escopo deste estudo."
+  }
+ ],
+ "transformations": [
+  "radios and senders renamed to public nodes N1–N6",
+  "only allowlisted telemetry quantities exported, under semantic names with units",
+  "samples outside the windows or inside withheld intervals removed",
+  "addresses, equipment identifiers, MAC addresses and firmware removed",
+  "regime names normalized to idle, capacity and reference",
+  "runs identified by window and sequence",
+  "in-band telemetry exported under noc_* names, with the AP peer identified by public node"
+ ],
+ "files": {
+  "application_steps.csv": {
+   "sha256": "b5ccfc79d5cc2adadfda5b3900fd36f6a1106276db165e2599e8ec721a245161",
+   "rows": 269
+  },
+  "codebook.yaml": {
+   "sha256": "cdf7edb52673f6836685fabaa99018f650900c88b1be735d75b0b4f58941b0fa",
+   "rows": null
+  },
+  "README.md": {
+   "sha256": "58cbf033dba2091e0b99d59292e14cbe83d7db819edd6f9f8d02a288ea478cbd",
+   "rows": null
+  },
+  "runs.csv": {
+   "sha256": "e5235465b80119fcad236f1bfa5c52031ade6b0ce646a9f07771072ba2e18297",
+   "rows": 20
+  },
+  "segments.csv": {
+   "sha256": "98c5bda416dad8405cf66889de06baf80fd7cea707eb9b2da56def35294cf598",
+   "rows": 25
+  },
+  "telemetry.csv.gz": {
+   "sha256": "f16417f04aecbb16b8ed8525b4842e455ef5df8bc1b2ad172f807007417ceeed",
+   "rows": 1048911
+  },
+  "windows.csv": {
+   "sha256": "e5187abe2e2d2ec8d1a9ad30d955de532a06f1353db2ce983592699be4f212c4",
+   "rows": 11
+  }
+ }
+}

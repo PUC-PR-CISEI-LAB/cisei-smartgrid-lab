@@ -3,15 +3,17 @@
 | Field       | Value                                                                                         |
 | ----------- | --------------------------------------------------------------------------------------------- |
 | Author      | Fernando Dantas — PUC-PR, CISEI Lab                                                           |
-| Execution   | 2026-11-19                                                                                    |
-| Version     | 0.4.1 — draft                                                                                 |
-| Status      | Research questions redefined; characterization campaigns complete; service campaigns planned |
+| Execution   | 2026-11-19 (characterization); 2026-11-27 to 2026-11-30 (backhaul telemetry under mixed traffic) |
+| Version     | 0.5 — draft                                                                                   |
+| Status      | Characterization complete; backhaul telemetry under mixed traffic released; service campaigns in progress |
 | Environment | Physical (radio bench) with containerized traffic generation                                  |
 
 Version 0.4 replaces the fault-management framing of version 0.3 with the service framing
 below. The environment, the characterization campaigns, and their results are unchanged.
 Version 0.4.1 renames the unit behind each remote radio from gateway to field aggregator;
-nothing else changes.
+nothing else changes. Version 0.5 adds section 7, the radio telemetry of the backhaul under
+mixed polling and metering-like traffic and under a transmit-power sweep, released as dataset
+version 0.2.0 with both observation planes; sections 1 to 6 are unchanged.
 
 ---
 
@@ -412,7 +414,118 @@ half a dwell. The hypothesis is tested in campaign D with polling periods incomm
 with the dwell. Until then, round-trip times at depths 2 and 3 are conditional on an
 unknown phase, and section 6.1 reports one phase per run.
 
-## 7. Measurement constraints
+## 7. Backhaul telemetry under mixed traffic (dataset version 0.2.0)
+
+This section reports the radio network, not the service: it describes how the backhaul
+telemetry behaves under synthetic polling and metering-like traffic and under a reduction of
+the transmit power of one remote. Service acceptance results of these runs belong to the
+service campaigns (section 4.3) and are not part of this version.
+
+### 7.1 Windows and offered traffic
+
+| Window | Interval (UTC)                                 | Regime          | Offered traffic                                                                 |
+| ------ | ---------------------------------------------- | --------------- | ------------------------------------------------------------------------------- |
+| T      | 2026-11-27 12:41 – 14:07                       | Power sweep     | Polling and metering-like traffic at depth 1 only (N2); N2 at 30, 26, 23, 20 dBm |
+| M1     | 2026-11-28 08:21 – 09:31                       | Mixed traffic   | Polling at depths 1–3 with commands, clock synchronization and event avalanches; metering-like events in forward order |
+| M2, M5 | 2026-11-28 09:31 – 10:40; 18:18 – 19:28        | Mixed traffic   | Polling at depths 1–3; metering-like events in forward order                    |
+| M3, M4 | 2026-11-28 10:40 – 11:49; 17:09 – 18:18        | Mixed traffic   | Polling at depths 1–3; metering-like events in reverse order                    |
+| R2     | 2026-11-28 19:28 – 2026-11-30 10:27            | Idle            | None (management and in-band monitoring only)                                   |
+
+Both workloads are synthetic and their parameters are provisional; neither is derived from
+traffic of an operating network, and neither represents a service condition.
+
+- **Polling.** An emulated DNP3 master at the core, behind the uplink of the AP (N4), polls 40
+  emulated endpoints behind each of the field aggregators at N2 (depth 1), N1 (depth 2) and N6
+  (depth 3), one persistent TCP session per endpoint: event scan every 3.037 s, a period
+  deliberately incommensurate with the 100 ms dwell (section 6.5), and integrity poll every
+  600 s. In window M1 the master also issues select-before-operate commands (one per endpoint
+  every 900 s on average), synchronizes the endpoints' clocks every 1800 s, and the endpoints
+  report two event avalanches of three events each.
+- **Metering-like traffic.** A head-end at the core exchanges traffic with a collector at each
+  of the same aggregators: interval reads (20 kB per collector every 900 s), one mass operation
+  (100 request–response pairs, at most 8 outstanding), one firmware image (1 MB at 64 kbit/s,
+  one collector at a time) and one last-gasp burst (100 UDP alarms within 2 s). In windows M1–M5
+  each one-hour run has four 15-min polling steps: in forward order, steps 2, 3 and 4 carry the
+  mass operation, the firmware image and the last-gasp burst; in reverse order, steps 1, 2 and 3
+  carry the last-gasp burst, the firmware image and the mass operation, so that the position of
+  an event in the run and its effect can be separated.
+- **Power sweep.** In window T the same kinds of traffic run only between the core and N2,
+  10 min at each level, while the transmit power of N2 (uplink to the AP) is stepped down;
+  all other radios keep their configured power.
+
+The exact instants of every step, event and power change are in `segments.csv` of the
+dataset.
+
+### 7.2 Observation planes and variables
+
+Version 0.2.0 releases both observation planes of section 3.3, identified per sample by the
+column `plane`:
+
+- `oam` — out-of-band SNMP over the wired laboratory network, resampled every 30 s in the
+  dataset: the variables of section 3.3 and, new in this version, the radio's transmitted,
+  received and received-with-error packet counters and its packet error rate;
+- `noc` — the in-band view of the operations centre, through the radio links themselves: ICMP
+  reachability, loss and round-trip time per radio every minute; link status; MAC rates of
+  successful, failed and retransmitted frames and the retransmission ratio, as 5-min averages
+  computed by the centre from the radio counters; RSSI from the parent; and, in the AP's table,
+  uplink and downlink RSSI and SNR per remote every 5 min.
+
+The in-band polling traverses the radio channel and is therefore part of the load in every
+window, including the idle ones. The two planes poll at different instants and intervals and
+are not resampled to a common grid.
+
+### 7.3 Transmit-power sweep (window T)
+
+Means over each power level. Uplink values are the AP's reception of N2; ICMP is the in-band
+probe of N2.
+
+| N2 power (dBm) | Uplink RSSI (dBm, oam) | Uplink SNR (dB, oam) | Uplink SNR (dB, noc) | ICMP loss (%, noc) | ICMP RTT (ms, noc) |
+| -------------- | ---------------------- | -------------------- | -------------------- | ------------------ | ------------------ |
+| 30             | −74.0                  | 33.5                 | 34.0                 | 0.0                | 8.1                |
+| 26             | −78.5                  | 29.0                 | 29.0                 | 4.8                | 8.1                |
+| 23             | −81.7                  | 26.0                 | 25.8                 | 11.1               | 12.7               |
+| 20             | −85.6                  | 22.4                 | 22.2                 | 9.5                | 7.5                |
+
+- Uplink RSSI fell by 4.5, 3.2 and 3.9 dB for requested steps of 4, 3 and 3 dB, and the SNR
+  followed it; the two planes agree on the SNR within 0.5 dB.
+- In-band ICMP loss to N2 was zero at 30 dBm and between 4.8 and 11.1 % at 26 dBm and below,
+  with the uplink SNR still above 22 dB.
+- The last segment of the window (`Trestore`, 2.7 min after the power was restored) still shows
+  the values of the 20 dBm level; the radios report averages over a period the manufacturer does
+  not document, and the segment is too short to read.
+
+### 7.4 Mixed traffic against the idle reference (windows M1–M5 and R2)
+
+Means over each whole window; for M1–M5 the range across the five runs. MAC transmit rate is
+derived from the `oam` counters of successful frames; loss, round-trip time and retransmission
+ratio are `noc` values.
+
+| Node (role, depth) | ICMP loss (%) R2 / M1–M5 | ICMP RTT (ms) R2 / M1–M5 | MAC tx (frames/s) R2 / M1–M5 | Retransmission ratio (%) R2 / M1–M5 |
+| ------------------ | ------------------------ | ------------------------ | ---------------------------- | ----------------------------------- |
+| N4 (AP, 0)         | 0.0 / 0.0                | 0.7 / 0.7                | 0.8 / 49.4–50.9              | 0.12 / 0.61–0.76                    |
+| N2 (RM, 1)         | 0.8 / 4.3–8.1            | 7.1 / 15.7–20.1          | 0.2 / 7.5–8.0                | 5.96 / 26.7–30.3                    |
+| N5 (SAF, 1)        | 3.6 / 17.4–24.2          | 7.6 / 15.8–23.2          | 5.9 / 61.0–62.2              | 0.21 / 5.6–6.6                      |
+| N1 (RM, 2)         | 0.4 / 4.3–10.1           | 92.3 / 101.2–109.8       | 0.2 / 8.8–9.4                | 0.18 / 19.1–22.4                    |
+| N3 (SAF, 2)        | 1.9 / 15.5–21.4          | 95.8 / 99.0–105.2        | 5.2 / 36.5–37.0              | 0.02 / 5.3–6.2                      |
+| N6 (RM, 3)         | 0.2 / 1.4–6.3            | 186.3 / 189.5–195.0      | 0.2 / 11.8–12.0              | 0.17 / 0.10–0.16                    |
+
+- Under traffic, in-band ICMP loss was highest at the two relays (15.5–24.2 %), against 1.9 and
+  3.6 % idle; at the remotes it ranged from 1.4 to 10.1 %.
+- The retransmission ratio rose at the depth-1 and depth-2 remotes (N2, N1) and at the relays,
+  and stayed at idle level at N6, the remote at depth 3.
+- Average RSSI to the parent did not change with load (within 0.3 dB in every window).
+- The five runs agree at the level of whole windows regardless of the order of the
+  metering-like events; effects of individual events are to be read per segment.
+
+### 7.5 Using the data
+
+Counters in the `oam` plane are cumulative and must be differenced within a window; `noc`
+MAC values are already rates. LQI is a proprietary index (section 3.3). A missing sample is an
+absent row. Window R2 is the idle reference for windows T and M1–M5, as window R is for A–C;
+the average RSSI per hop differs by up to 4 dB between the two periods (section 3.1 against
+window R2), so the two pairs are not interchangeable.
+
+## 8. Measurement constraints
 
 **Temporal alignment.** The nominal 30 s polling interval provides approximately two
 samples per 60 s step. Analysis retains only counter intervals wholly contained within a
@@ -434,26 +547,34 @@ erosion that the operations centre can observe (RQ4) and is reported per hop.
 (10.01 datagrams/s at 16 kbit/s), and per-step request counts matched the planned counts.
 Socket-drop counters and reflector health metrics were not recorded.
 
-## 8. Limitations
+## 9. Limitations
 
 - Short-range bench: path losses and interference do not represent a field link.
 - Modem rate fixed at 1.25 Mbit/s: other rates are another experimental condition.
 - A single collision domain for the six radios: a degradation on one branch can affect the
   whole tree.
 - One source per depth: depth effects are confounded with path and device (section 6).
-- Management traffic is carried over a wired network in this bench; a field deployment in
-  which management traffic shares the radio channel is a distinct condition.
+- The out-of-band instrumentation uses a wired network; only the in-band monitoring of the
+  operations centre shares the radio channel with the traffic. A field deployment in which all
+  management traffic shares the channel is a distinct condition.
+- The polling and metering-like workloads of section 7 are synthetic, with provisional
+  parameters; they characterize the radio network under declared traffic, not a service.
 - The SCADA communication-failure horizon is a declared parameter, not a value measured
   on an operational system.
 
-## 9. Availability
+## 10. Availability
 
 Complete run records and time series remain in the laboratory's custody. Public data are
 released by version in `data/cisei-ssm-t4-characterization/`, each version with a dataset card,
 a codebook, and a manifest of SHA-256 hashes, and with a persistent identifier assigned at
 release. Version 0.1.0 contains the characterization windows A–C and the idle reference window
-R; campaign D data enter later versions. Intervals with generated traffic outside the scope of
-this study are withheld and listed in the dataset card.
+R. Version 0.2.0 contains the same windows and windows T, M1–M5 and R2 of section 7, both
+observation planes, the per-window segments, and the radio packet counters; its telemetry is
+compressed (`telemetry.csv.gz`). The dataset card of version 0.1.0 described its telemetry as
+collected by the operations centre; it was the out-of-band plane, as section 3.3 states, and
+version 0.2.0 labels every sample with its plane. Campaign D data enter later versions.
+Intervals with generated traffic outside the scope of this study are withheld and listed in
+the dataset card.
 
 ## References
 

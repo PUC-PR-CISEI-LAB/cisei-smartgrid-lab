@@ -1,0 +1,156 @@
+application_steps.csv:
+  description: Application-level results per sender and load step (UDP echo through
+    the backhaul).
+  columns:
+    window: Observation window.
+    run: 'Run identifier: window and sequence (runs.csv).'
+    regime: idle, capacity or reference (synthetic reference workload).
+    node: Sender (remote radio N1, N2 or N6).
+    depth: Hops from the AP.
+    step: Load step index.
+    offered_bps: Offered UDP payload rate (bit/s).
+    rate_pps: Datagrams per second.
+    sent: Requests sent in the step.
+    measured: Requests measured (after the warm-up).
+    replies: Replies received.
+    lost: Measured requests without reply.
+    loss_pct: Loss of measured requests (%).
+    reply_gap_max_s: Longest interval without replies in the step (s).
+    rtt_*: Round-trip time statistics of replied requests (ms), conditional on a reply.
+runs.csv:
+  description: 'Runs: window, regime, timing, senders and stop reason per sender.'
+windows.csv:
+  description: 'Observation windows: identifier, interval, regime and note.'
+segments.csv:
+  description: Intervals inside a window with the offered traffic and the conditions
+    in force.
+  columns:
+    window: Observation window.
+    segment: Segment identifier.
+    start_utc: Segment start (UTC).
+    end_utc: Segment end (UTC).
+    traffic: Offered traffic in the segment (synthetic workload; see the report).
+    tx_power_dbm_N2: Transmit power of radio N2 (dBm), when varied.
+    polling_endpoints_per_aggregator: Polled endpoints behind each remote radio.
+    polling_event_scan_s: Event-scan period of the polling master (s).
+    ami_events: Metering-like events and their offsets from the segment start.
+    note: Remarks.
+telemetry.csv.gz:
+  description: 'Radio telemetry, long format, from two collection planes: oam, SNMP
+    polled every 30 s through a wired management network outside the radio links;
+    noc, SNMP and ICMP polled every 1–5 min by the network operations centre in band,
+    through the radio links.'
+  columns:
+    timestamp_utc: Collection instant (UTC).
+    window: Observation window (windows.csv).
+    plane: 'Collection plane: oam (out of band) or noc (in band).'
+    node: Radio reporting the value (N1–N6).
+    role: AP, SAF (store-and-forward relay) or RM (remote).
+    depth: Hops from the AP.
+    parent: Parent radio in the tree (empty for the AP).
+    kpi: Quantity; see `kpis`.
+    unit: Unit of `value`.
+    value: Reported value; alarm flags as a hexadecimal bit field.
+    peer: For AP peer-table rows, the remote the row describes.
+    channel: For per-channel rows, the hopping channel index.
+  compression: gzip; decompresses to the CSV described here
+kpis:
+  radio_rssi_to_parent:
+    unit: dBm
+    plane: oam
+  radio_lqi_to_parent:
+    unit: index
+    plane: oam
+  mac_tx_success_total:
+    unit: frames
+    plane: oam
+  mac_tx_fail_total:
+    unit: frames
+    plane: oam
+  mac_tx_retry_total:
+    unit: frames
+    plane: oam
+  mac_sync_change_total:
+    unit: events
+    plane: oam
+  radio_alarm_flags:
+    unit: bits
+    plane: oam
+  ap_peer_uplink_rssi:
+    unit: dBm
+    plane: oam
+  ap_peer_uplink_snr:
+    unit: dB
+    plane: oam
+  ap_peer_downlink_rssi:
+    unit: dBm
+    plane: oam
+  ap_peer_downlink_lqi:
+    unit: index
+    plane: oam
+  ap_peer_downlink_snr:
+    unit: dB
+    plane: oam
+  channel_rssi:
+    unit: dBm
+    plane: oam
+  channel_lqi:
+    unit: index
+    plane: oam
+  radio_temperature:
+    unit: degC
+    plane: oam
+  radio_tx_packets_total:
+    unit: packets
+    plane: oam
+  radio_rx_packets_total:
+    unit: packets
+    plane: oam
+  radio_rx_error_packets_total:
+    unit: packets
+    plane: oam
+  radio_packet_error_rate:
+    unit: '%'
+    plane: oam
+  noc_icmp_loss:
+    unit: '%'
+    plane: noc
+  noc_icmp_rtt:
+    unit: s
+    plane: noc
+  noc_icmp_up:
+    unit: bool
+    plane: noc
+  noc_link_status:
+    unit: enum
+    plane: noc
+  noc_mac_tx_success_rate:
+    unit: frames/s
+    plane: noc
+  noc_mac_tx_fail_rate:
+    unit: frames/s
+    plane: noc
+  noc_mac_tx_retry_rate:
+    unit: frames/s
+    plane: noc
+  noc_mac_retry_ratio:
+    unit: '%'
+    plane: noc
+  noc_mac_sync_change_rate:
+    unit: events/s
+    plane: noc
+  noc_rssi_from_parent:
+    unit: dBm
+    plane: noc
+  noc_ap_peer_uplink_rssi:
+    unit: dBm
+    plane: noc
+  noc_ap_peer_downlink_rssi:
+    unit: dBm
+    plane: noc
+  noc_ap_peer_uplink_snr:
+    unit: dB
+    plane: noc
+  noc_ap_peer_downlink_snr:
+    unit: dB
+    plane: noc
