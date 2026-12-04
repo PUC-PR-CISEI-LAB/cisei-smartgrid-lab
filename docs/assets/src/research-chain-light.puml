@@ -1,0 +1,6 @@
+' SPDX-License-Identifier: CC-BY-4.0
+@startuml research-chain-light
+!$DARK = %false()
+!include _theme.iuml
+!include _research-chain.iuml
+@enduml

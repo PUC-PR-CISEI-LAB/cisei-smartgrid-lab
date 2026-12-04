@@ -4,19 +4,23 @@
 
 Cada nota em docs/wiki/<domínio>/<id>.md declara, no front matter YAML, seu tipo,
 domínio, resumo, ligações tipadas e chaves bibliográficas. Este script valida esses
-metadados e escreve docs/wiki/concept-map.md (diagrama Mermaid + índice).
+metadados e escreve o corpo PlantUML do diagrama (docs/assets/src/_concept-map.iuml) e a
+página docs/wiki/concept-map.md (figura, legenda e índice).
 
 Uso:
     python docs/assets/src/render_concept_map.py            # regenera o mapa
     python docs/assets/src/render_concept_map.py --check    # falha se o mapa estiver desatualizado
     python docs/assets/src/render_concept_map.py --strict   # avisos também falham
+    python docs/assets/src/render_concept_map.py --render <plantuml.jar>
+                                                            # regenera e grava os SVG claro e escuro
 
-Dependência: PyYAML.
+Dependências: PyYAML; Java e plantuml.jar para --render.
 """
 from __future__ import annotations
 
 import argparse
 import re
+import subprocess
 import sys
 from pathlib import Path
 
@@ -26,6 +30,9 @@ ROOT = Path(__file__).resolve().parents[3]
 WIKI = ROOT / "docs" / "wiki"
 BIB = ROOT / "docs" / "bibliography.bib"
 OUT = WIKI / "concept-map.md"
+SRC = ROOT / "docs" / "assets" / "src"
+BODY = SRC / "_concept-map.iuml"
+FIGURE = "concept-map"
 
 DOMAINS = {
     "foundations": "Fundamentos",
@@ -36,22 +43,22 @@ DOMAINS = {
     "security": "Segurança",
 }
 
-# Tipo da nota -> (abertura, fechamento) da forma Mermaid e rótulo da legenda.
+# Tipo da nota -> (elemento PlantUML, rótulo da legenda, forma na legenda).
 TYPES = {
-    "overview": ("(", ")", "Panorama de um domínio"),
-    "concept": ("[", "]", "Conceito"),
-    "method": ("([", "])", "Método"),
-    "technology": ("[[", "]]", "Tecnologia"),
+    "overview": ("card", "Panorama de um domínio", "cartão"),
+    "concept": ("rectangle", "Conceito", "retângulo"),
+    "method": ("storage", "Método", "cápsula"),
+    "technology": ("collections", "Tecnologia", "retângulo empilhado"),
 }
 
-# Tipo de ligação -> (seta Mermaid, rótulo, simétrica, leitura na legenda).
+# Tipo de ligação -> (seta PlantUML, rótulo, simétrica, leitura na legenda).
 LINKS = {
     "depends_on": ("-->", "pressupõe", False, "A pressupõe B: compreender A exige B."),
     "part_of": ("-->", "parte de", False, "A é componente de B."),
     "specializes": ("-->", "é um tipo de", False, "A é caso particular de B."),
-    "evaluates": ("==>", "avalia", False, "O método A é usado para avaliar B."),
+    "evaluates": ("-[bold]->", "avalia", False, "O método A é usado para avaliar B."),
     "alternative_to": ("<-->", "alternativa a", True, "A e B resolvem o mesmo problema por caminhos distintos."),
-    "related": ("-.-", "relaciona-se", True, "Relação fraca, sem semântica adicional."),
+    "related": ("..", "relaciona-se", True, "Relação fraca, sem semântica adicional."),
 }
 
 REQUIRED = ("id", "title", "type", "domain", "summary")
@@ -143,10 +150,41 @@ def node_ref(nid: str) -> str:
 
 
 def label(text: str) -> str:
-    return text.replace('"', "#quot;")
+    return text.replace('"', "'")
+
+
+def render_body(notes: dict[str, dict], edges: list[tuple[str, str, str]]) -> str:
+    out = [
+        "' SPDX-License-Identifier: CC-BY-4.0",
+        "' Gerado por docs/assets/src/render_concept_map.py a partir dos metadados das notas.",
+        "' Não editar manualmente.",
+        "top to bottom direction",
+        "<style>",
+        "document {",
+        "  Margin 22 10 10 10",
+        "}",
+        "</style>",
+    ]
+    for domain, title in DOMAINS.items():
+        members = sorted(nid for nid, n in notes.items() if n["domain"] == domain)
+        if not members:
+            continue
+        out.append(f'package "{label(title)}" as {node_ref(domain)} {{')
+        for nid in members:
+            element = TYPES[notes[nid]["type"]][0]
+            out.append(f'  {element} "{label(notes[nid]["title"])}" as {node_ref(nid)}')
+        out.append("}")
+    for a, kind, b in edges:
+        arrow, text, _, _ = LINKS[kind]
+        # A ligação fraca já é identificada pela linha tracejada; sem rótulo, o mapa fica legível.
+        suffix = "" if kind == "related" else f" : {text}"
+        out.append(f"{node_ref(a)} {arrow} {node_ref(b)}{suffix}")
+    return "\n".join(out) + "\n"
 
 
 def render(notes: dict[str, dict], edges: list[tuple[str, str, str]]) -> str:
+    img = f"../assets/img/{FIGURE}"
+    alt = "Mapa de conceitos: notas da base de conhecimento agrupadas por domínio e suas ligações tipadas"
     out = [
         "<!-- Gerado por docs/assets/src/render_concept_map.py a partir dos metadados das notas. Não editar manualmente. -->",
         "# Mapa de conceitos",
@@ -154,32 +192,28 @@ def render(notes: dict[str, dict], edges: list[tuple[str, str, str]]) -> str:
         "> Grafo das notas da base de conhecimento e de suas ligações tipadas. O mapa é",
         "> derivado dos metadados de cada nota; para alterá-lo, edite a nota e regenere.",
         "",
-        "```mermaid",
-        "flowchart LR",
+        '<p align="center">',
+        '  <picture class="github-mode-only">',
+        f'    <source media="(prefers-color-scheme: dark)" srcset="{img}-dark.svg">',
+        f'    <img src="{img}-light.svg" alt="{alt}">',
+        "  </picture>",
+        f'  <img class="obsidian-light-only" width="0" height="0" src="{img}-light.svg" alt="{alt}">',
+        f'  <img class="obsidian-dark-only" width="0" height="0" src="{img}-dark.svg" alt="{alt}">',
+        "</p>",
+        "",
+        "Fonte: [_concept-map.iuml](../assets/src/_concept-map.iuml)",
     ]
-    for domain, title in DOMAINS.items():
-        members = sorted(nid for nid, n in notes.items() if n["domain"] == domain)
-        if not members:
-            continue
-        out.append(f'    subgraph {node_ref(domain)}["{label(title)}"]')
-        for nid in members:
-            opening, closing, _ = TYPES[notes[nid]["type"]]
-            out.append(f'        {node_ref(nid)}{opening}"{label(notes[nid]["title"])}"{closing}')
-        out.append("    end")
-    for a, kind, b in edges:
-        arrow, text, _, _ = LINKS[kind]
-        out.append(f"    {node_ref(a)} {arrow}|{text}| {node_ref(b)}")
-    out += ["```", "", "## Legenda", "", "| Forma | Tipo de nota |", "| --- | --- |"]
-    shapes = {"overview": "contorno arredondado", "concept": "retângulo", "method": "cápsula", "technology": "retângulo de borda dupla"}
-    out += [f"| {shapes[t]} | {TYPES[t][2]} |" for t in TYPES]
+    out += ["", "## Legenda", "", "| Forma | Tipo de nota |", "| --- | --- |"]
+    out += [f"| {TYPES[t][2]} | {TYPES[t][1]} |" for t in TYPES]
     out += ["", "| Ligação | Leitura |", "| --- | --- |"]
     out += [f"| `{k}` — {v[1]} | {v[3]} |" for k, v in LINKS.items()]
+    out += ["", "No diagrama, a ligação `related` é a linha tracejada sem rótulo; as demais trazem o rótulo da tabela."]
     out += ["", "## Índice", "", "| Nota | Tipo | Domínio | Resumo |", "| --- | --- | --- | --- |"]
     for domain, title in DOMAINS.items():
         for nid in sorted(nid for nid, n in notes.items() if n["domain"] == domain):
             n = notes[nid]
             summary = " ".join(str(n["summary"]).split())
-            out.append(f"| [{n['title']}]({domain}/{nid}.md) | {TYPES[n['type']][2]} | {title} | {summary} |")
+            out.append(f"| [{n['title']}]({domain}/{nid}.md) | {TYPES[n['type']][1]} | {title} | {summary} |")
     return "\n".join(out) + "\n"
 
 
@@ -187,6 +221,7 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--check", action="store_true", help="não escreve; falha se o mapa estiver desatualizado")
     parser.add_argument("--strict", action="store_true", help="trata avisos como erros")
+    parser.add_argument("--render", metavar="PLANTUML_JAR", help="grava também os SVG claro e escuro")
     args = parser.parse_args()
     for stream in (sys.stdout, sys.stderr):
         stream.reconfigure(encoding="utf-8")
@@ -202,16 +237,28 @@ def main() -> int:
     if errors or (args.strict and warnings):
         return 1
 
-    content = render(notes, edges)
-    current = OUT.read_text(encoding="utf-8") if OUT.exists() else ""
+    outputs = {OUT: render(notes, edges), BODY: render_body(notes, edges)}
     if args.check:
-        if current != content:
-            print(f"erro: {OUT.relative_to(ROOT).as_posix()} desatualizado; regenere o mapa", file=sys.stderr)
+        stale = [p for p, c in outputs.items() if (p.read_text(encoding="utf-8") if p.exists() else "") != c]
+        for p in stale:
+            print(f"erro: {p.relative_to(ROOT).as_posix()} desatualizado; regenere o mapa", file=sys.stderr)
+        if stale:
             return 1
         print(f"ok: {len(notes)} notas, {len(edges)} ligações")
         return 0
-    OUT.write_text(content, encoding="utf-8", newline="\n")
-    print(f"escrito {OUT.relative_to(ROOT).as_posix()}: {len(notes)} notas, {len(edges)} ligações, {len(warnings)} avisos")
+    for path, content in outputs.items():
+        path.write_text(content, encoding="utf-8", newline="\n")
+    print(f"escrito {OUT.relative_to(ROOT).as_posix()} e {BODY.relative_to(ROOT).as_posix()}: "
+          f"{len(notes)} notas, {len(edges)} ligações, {len(warnings)} avisos")
+    if args.render:
+        sources = [str(SRC / f"{FIGURE}-{theme}.puml") for theme in ("light", "dark")]
+        cmd = ["java", "-jar", args.render, "-tsvg", "-charset", "UTF-8", "-o", "../img", *sources]
+        if subprocess.run(cmd, cwd=SRC).returncode != 0:
+            print("erro: falha ao renderizar o mapa com o PlantUML", file=sys.stderr)
+            return 1
+        print(f"renderizados docs/assets/img/{FIGURE}-light.svg e {FIGURE}-dark.svg")
+    else:
+        print("lembrete: renderize os SVG com --render <plantuml.jar> antes do commit")
     return 0
 
 
