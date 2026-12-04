@@ -67,6 +67,27 @@ O CISEI SmartGrid Lab é uma plataforma de pesquisa aplicada, de horizonte cont�
 
 A plataforma transforma questões de pesquisa e problemas técnicos em cenários controlados. Cada experimento deve declarar o ambiente, a configuração pretendida, os critérios de avaliação e o contexto necessário para que seus resultados possam ser examinados e, quando aplicável, reproduzidos.
 
+### Enquadramento da Pesquisa com CIMO
+
+Propõe-se a adoção incremental da lógica **CIMO — Contexto, Intervenção, Mecanismo e Resultado (*Outcome*)** para estruturar estudos que investiguem por que uma intervenção produz determinado resultado em condições específicas. A proposta adapta ao domínio de engenharia a lógica de proposições de desenho discutida por Denyer, Tranfield e van Aken `[Denyer2008]`. A adaptação desloca deliberadamente o sentido de *mecanismo*: na formulação de origem ele é **gerativo** — o modo como agentes respondem a um contexto —, enquanto aqui assume a forma de um **mediador observável** entre intervenção e resultado. O deslocamento é o que torna a lógica aplicável a sistemas técnicos, e também o que exige os pressupostos e controles declarados adiante.
+
+| Elemento | Aplicação ao estudo |
+| --- | --- |
+| **Contexto** | Ambiente experimental, topologia, condições de enlace, carga, versões e restrições que delimitam a validade da conclusão. |
+| **Intervenção** | Alteração reproduzível em configuração, tráfego ou modo de decisão, acompanhada de uma condição de comparação explícita. |
+| **Mecanismo** | Processo que se espera que explique o efeito, com observações capazes de distingui-lo de explicações alternativas. |
+| **Resultado** | Desfecho primário, limiar de efeito útil, incerteza e efeitos indesejados, incluindo custos computacionais e de comunicação. |
+
+**Exemplo de pergunta:** sob condições declaradas de enlace e carga (**C**), a adaptação coordenada do tráfego concorrente (**I**), por meio da redução da disputa pelo meio (**M**), preserva os critérios de serviço SCADA e alcança o efeito mínimo útil pré-declarado em relação a cada comparador, após contabilizar o custo de coordenação (**O**)?
+
+**Contrastes pré-declarados:** a intervenção é comparada, separadamente, com (i) decisão centralizada e (ii) decisão distribuída sem coordenação. A pergunta de efetividade (a intervenção supera o comparador?) é distinta da pergunta mecanicista (o efeito decorre da redução da disputa pelo meio?) e deve ser avaliada com critérios próprios.
+
+**Observação do mecanismo:** a hipótese mecanicista deve produzir previsões observáveis que permitam distingui-la de explicações alternativas. A instrumentação disponível, porém, **não é simétrica entre os ambientes**, e isso condiciona o desenho em vez de ser uma ressalva a declarar depois. Na bancada física, os contadores de enlace registram *desfechos de quadro* — retransmissões, descartes por fila de transmissão cheia, falhas de transmissão —, que são **consequências** da disputa pelo meio e não a disputa em si; ocupação do canal e tempo de acesso ao meio não são expostos pela instrumentação dos rádios. Grandezas desse tipo são observáveis no ambiente simulado, onde a camada de acesso é instrumentada por construção. Daí a divisão de trabalho adotada: a **pergunta de efetividade** é respondida na bancada, a **pergunta mecanicista** no ambiente simulado, e a correspondência entre os dois ambientes passa a ser ela própria objeto de calibração declarada — não um pressuposto. Quando viável, intervenções controladas ou ablações devem testar o caminho causal proposto. A observação de um possível mediador, isoladamente, não demonstra mediação causal; essa interpretação exige pressupostos e controles explícitos.
+
+A superioridade de qualquer modo de decisão permanece uma hipótese. Reduzir tráfego útil, dispor de mais informação ou consumir mais recursos pode explicar uma melhoria aparente; essas diferenças precisam ser controladas ou explicitadas. Medir um resultado favorável, por si só, não demonstra o mecanismo proposto.
+
+A adoção deve começar por **um estudo-piloto**, com pergunta e proposição explícitas, comparadores, observações do mecanismo e critérios de avaliação definidos antes de uma campanha confirmatória. O estudo deve vincular protocolo, cenário, execução, dados e evidências por referências versionadas. A integração desses metadados a esquemas e ferramentas de execução pode ocorrer após a avaliação do piloto.
+
 ### Capacidades de Pesquisa
 
 - Avaliação de redes de comunicação sem fio e de *backhaul* para aplicações de sistemas elétricos inteligentes.
@@ -100,6 +121,27 @@ A plataforma evolui por incrementos baseados em evidências. Recursos descritos 
 CISEI SmartGrid Lab is a long-lived applied-research platform of CISEI/PUC-PR. It brings together physical infrastructure, virtualized environments, simulation, traffic emulation, observability, automation, and data management to investigate communication networks that support smart electric systems.
 
 The platform turns research questions and technical problems into controlled scenarios. Each experiment must declare its environment, intended configuration, evaluation criteria, and the context needed for its results to be examined and, where applicable, reproduced.
+
+### Research Framing with CIMO
+
+Incremental adoption of **CIMO — Context, Intervention, Mechanism, Outcome** is proposed for studies investigating why an intervention produces a particular outcome under specified conditions. This proposal adapts to engineering the design-proposition logic discussed by Denyer, Tranfield, and van Aken `[Denyer2008]`. The adaptation deliberately shifts the sense of *mechanism*: in the original formulation it is **generative** — how agents respond to a context — whereas here it takes the form of an **observable mediator** between intervention and outcome. That shift is what makes the logic applicable to technical systems, and also what demands the assumptions and controls declared below.
+
+| Element | Application to a study |
+| --- | --- |
+| **Context** | Experimental environment, topology, link conditions, workload, versions, and constraints that bound the conclusion's validity. |
+| **Intervention** | A reproducible change in configuration, traffic, or decision mode, with an explicit comparison condition. |
+| **Mechanism** | The process expected to explain the effect, with observations capable of distinguishing it from alternative explanations. |
+| **Outcome** | A primary endpoint, useful-effect threshold, uncertainty, and unintended effects, including computational and communication costs. |
+
+**Example question:** under declared link and workload conditions (**C**), does coordinated adaptation of competing traffic (**I**), through reduced contention for the medium (**M**), maintain the SCADA service criteria and achieve the predeclared minimum useful effect relative to each comparison condition, after accounting for coordination costs (**O**)?
+
+**Predeclared contrasts:** the intervention is compared separately with (i) centralized decisions and (ii) distributed decisions without coordination. The effectiveness question (does the intervention outperform the comparison condition?) is distinct from the mechanistic question (does the effect arise from reduced contention for the medium?) and must be assessed using its own criteria.
+
+**Mechanism observation:** the mechanistic hypothesis must yield observable predictions that distinguish it from alternative explanations. Available instrumentation, however, is **not symmetric across environments**, and this shapes the design rather than being a caveat appended afterwards. On the physical testbed, link counters record *frame outcomes* — retransmissions, transmit-queue-full discards, transmission failures — which are **consequences** of contention for the medium rather than contention itself; channel occupancy and medium access time are not exposed by the radio instrumentation. Quantities of that kind are observable in the simulated environment, where the access layer is instrumented by construction. Hence the division of labour adopted: the **effectiveness question** is answered on the testbed, the **mechanistic question** in the simulated environment, and the correspondence between the two environments becomes itself an object of declared calibration — not an assumption. Where feasible, controlled interventions or ablations should test the proposed causal pathway. Observing a potential mediator alone does not demonstrate causal mediation; that interpretation requires explicit assumptions and controls.
+
+The superiority of any decision mode remains a hypothesis. Reducing useful traffic, having more information, or consuming more resources may explain an apparent improvement; these differences must be controlled or made explicit. Measuring a favorable outcome alone does not demonstrate the proposed mechanism.
+
+Adoption should begin with **one pilot study**, with an explicit question and proposition, comparison conditions, mechanism observations, and evaluation criteria defined before a confirmatory campaign. The study should connect its protocol, scenario, run, data, and evidence through versioned references. Integration of this metadata into schemas and execution tools can follow evaluation of the pilot.
 
 ### Research Capabilities
 
@@ -167,3 +209,11 @@ Use [CITATION.cff](CITATION.cff) to cite the public record. Unless a file states
 Marcas, materiais de terceiros, credenciais, topologias de campo, endereçamento, identificação de equipamentos e dados operacionais não sanitizados não são conteúdo público. Consulte o [NOTICE](NOTICE) para atribuições e exclusões.
 
 Trademarks, third-party materials, credentials, field topology, addressing, equipment identification, and unsanitized operational data are not public content. See the [NOTICE](NOTICE) for attributions and exclusions.
+
+## Referências Bibliográficas / Bibliographic References
+
+As entradas seguem a ABNT NBR 6023 e correspondem a [`docs/bibliography.bib`](docs/bibliography.bib). / Entries follow ABNT NBR 6023 and correspond to [`docs/bibliography.bib`](docs/bibliography.bib).
+
+DENYER, David; TRANFIELD, David; VAN AKEN, Joan Ernst. Developing design propositions
+through research synthesis. **Organization Studies**, v. 29, n. 3, p. 393-413, 2008.
+DOI: 10.1177/0170840607088020. `[Denyer2008]`
