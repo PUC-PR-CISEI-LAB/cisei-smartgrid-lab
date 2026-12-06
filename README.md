@@ -88,6 +88,27 @@ A superioridade de qualquer modo de decisão permanece uma hipótese. Reduzir tr
 
 A adoção deve começar por **um estudo-piloto**, com pergunta e proposição explícitas, comparadores, observações do mecanismo e critérios de avaliação definidos antes de uma campanha confirmatória. O estudo deve vincular protocolo, cenário, execução, dados e evidências por referências versionadas. A integração desses metadados a esquemas e ferramentas de execução pode ocorrer após a avaliação do piloto.
 
+### Desenvolvimento e Avaliação da Plataforma com DSRM e FEDS
+
+A implementação e a avaliação dos incrementos da plataforma adotam como referência a **Design Science Research Methodology (DSRM)**, de Peffers et al. `[Peffers2007]`, com apoio do **Framework for Evaluation in Design Science (FEDS)**, de Venable, Pries-Heje e Baskerville `[Venable2016]`. O objeto de desenvolvimento e avaliação é a própria plataforma experimental: suas capacidades compartilhadas, seus fluxos de trabalho e sua utilidade para pesquisadores. Cada incremento delimita o escopo a concluir, preservando o horizonte contínuo e a abertura do laboratório a diferentes questões e métodos de pesquisa, conforme o [Termo de Abertura](docs/charter.md).
+
+| Atividade da DSRM | Aplicação à implementação da plataforma |
+| --- | --- |
+| Identificação do problema e motivação | Explicitar as necessidades dos usuários e as dificuldades experimentais a resolver, como preparação manual, fragmentação de dados e dependência de conhecimento tácito. |
+| Definição dos objetivos da solução | Delimitar as capacidades do incremento e vinculá-las a requisitos, critérios de aceitação e medidas observáveis. |
+| Projeto e desenvolvimento | Implementar arquitetura, contratos, infraestrutura, instrumentação e interfaces necessárias às capacidades declaradas. |
+| Demonstração | Executar fluxos completos representativos nos ambientes abrangidos pelo incremento. |
+| Avaliação | Verificar requisitos e avaliar utilidade, confiabilidade, esforço, recuperação e reprodutibilidade contra critérios definidos previamente. |
+| Comunicação | Registrar a configuração aceita, as evidências, a documentação de operação, as limitações e as capacidades diferidas. |
+
+As atividades admitem iteração. O FEDS orienta a definição de **por que, quando, o que e como avaliar**, articulando avaliações formativas, que informam melhorias durante o desenvolvimento, e somativas, que sustentam o julgamento do incremento. A avaliação combina verificações em condições controladas e uso por pesquisadores representativos, conforme o risco e a capacidade em exame. A execução bem-sucedida de uma demonstração não substitui a avaliação de seus objetivos.
+
+A conclusão de um incremento requer escopo e critérios explícitos, realização dos requisitos aplicáveis, evidências verificáveis de aceitação, demonstração dos fluxos completos — incluindo falha e recuperação quando aplicáveis — e operação e reprodução por usuário elegível distinto do implementador. Limitações e pendências devem permanecer declaradas. O método organiza o trabalho; a decisão de aceitação continua fundamentada nos requisitos, nas evidências e nas responsabilidades vigentes. A aceitação técnica não constitui, por si, demonstração de novidade científica.
+
+A revisão de literatura que fundamenta requisitos e alternativas de projeto constitui **revisão de escopo** (*scoping review*): mapeia a literatura por domínio, identifica lacunas e posiciona o laboratório. O relato segue o checklist **PRISMA-ScR** `[Tricco2018]`, extensão do PRISMA dirigida a esse tipo de revisão; a declaração **PRISMA 2020** `[Page2021]` é a versão vigente da declaração principal, dirigida a revisões sistemáticas, e não substitui a extensão. O protocolo de busca, seleção e síntese é definido separadamente. A avaliação formal de qualidade dos estudos não integra o relato de revisão de escopo e será declarada em protocolo próprio caso um domínio passe a sustentar tese. O PRISMA-ScR encontra-se em revisão, sem versão final publicada `[Tricco2026]`. O PRISMA não substitui o método de condução da revisão nem os critérios de aceitação da plataforma.
+
+A lógica CIMO apresentada anteriormente estrutura as perguntas de intervenção e mecanismo dos estudos que a adotarem. A DSRM e o FEDS orientam o desenvolvimento e a avaliação da própria plataforma. Um experimento representativo pode servir à avaliação de suas capacidades sem definir seu propósito ou restringir suas linhas de pesquisa; cada estudo mantém seu protocolo de investigação.
+
 ### Capacidades de Pesquisa
 
 - Avaliação de redes de comunicação sem fio e de *backhaul* para aplicações de sistemas elétricos inteligentes.
@@ -103,9 +124,9 @@ A plataforma atende pesquisadores, estudantes, equipes técnicas parceiras, prof
 
 ### Escopo e Limites
 
-O laboratório é um ambiente de pesquisa, não uma rede de produção nem uma oferta comercial. Resultados são sempre condicionados ao ambiente experimental que os originou: uma simulação não equivale automaticamente a uma medição física, e uma medição de bancada não representa automaticamente comportamento de campo.
+O laboratório é um ambiente de pesquisa, não uma rede de produção nem uma oferta comercial. Seus resultados estão sempre condicionados ao ambiente experimental que os originou.
 
-A plataforma evolui por incrementos baseados em evidências. Recursos descritos como planejados ou em avaliação não devem ser interpretados como capacidade operacional disponível.
+A plataforma tem evoluído por incrementos fundamentados em evidências de implementação. Recursos descritos como planejados ou em avaliação não devem ser interpretados como capacidade operacional disponível. Sua disponibilização pode depender de decisões gerenciais ou estar sujeita a limitações de *hardware* e a outras condições externas.
 
 ### Como Interpretar os Ambientes
 
@@ -143,6 +164,27 @@ The superiority of any decision mode remains a hypothesis. Reducing useful traff
 
 Adoption should begin with **one pilot study**, with an explicit question and proposition, comparison conditions, mechanism observations, and evaluation criteria defined before a confirmatory campaign. The study should connect its protocol, scenario, run, data, and evidence through versioned references. Integration of this metadata into schemas and execution tools can follow evaluation of the pilot.
 
+### Platform Development and Evaluation with DSRM and FEDS
+
+Implementation and evaluation of platform increments use the **Design Science Research Methodology (DSRM)** of Peffers et al. `[Peffers2007]`, supported by the **Framework for Evaluation in Design Science (FEDS)** of Venable, Pries-Heje, and Baskerville `[Venable2016]`. The object of development and evaluation is the experimental platform itself: its shared capabilities, workflows, and usefulness to researchers. Each increment defines the scope to complete while preserving the lab's continuous horizon and openness to different research questions and methods, as established in the [Research Platform Charter](docs/charter.md).
+
+| DSRM activity | Application to platform implementation |
+| --- | --- |
+| Problem identification and motivation | State user needs and experimental difficulties to address, such as manual preparation, fragmented data, and dependence on tacit knowledge. |
+| Definition of solution objectives | Bound the increment's capabilities and link them to requirements, acceptance criteria, and observable measures. |
+| Design and development | Implement the architecture, contracts, infrastructure, instrumentation, and interfaces needed for the declared capabilities. |
+| Demonstration | Execute representative complete workflows in the environments covered by the increment. |
+| Evaluation | Verify requirements and assess usefulness, reliability, effort, recovery, and reproducibility against criteria defined in advance. |
+| Communication | Record the accepted configuration, evidence, operating documentation, limitations, and deferred capabilities. |
+
+These activities allow iteration. FEDS guides decisions about **why, when, what, and how to evaluate**, combining formative evaluations that inform improvements during development with summative evaluations that support judgment of the increment. Evaluation combines checks under controlled conditions and use by representative researchers, according to the risk and capability being examined. Successful execution of a demonstration does not replace evaluation against its objectives.
+
+Completion of an increment requires explicit scope and criteria, implementation of applicable requirements, verifiable acceptance evidence, demonstration of complete workflows — including failure and recovery where applicable — and operation and reproduction by an eligible user other than the implementer. Limitations and outstanding work must remain declared. The method organizes the work; acceptance decisions remain grounded in the applicable requirements, evidence, and responsibilities. Technical acceptance does not itself establish scientific novelty.
+
+The literature review informing requirements and design alternatives is a **scoping review**: it maps the literature by domain, identifies gaps, and positions the lab. Reporting follows the **PRISMA-ScR** checklist `[Tricco2018]`, the PRISMA extension for this review type; the **PRISMA 2020** statement `[Page2021]` is the current version of the main statement, which addresses systematic reviews and does not supersede the extension. Search, selection, and synthesis methods are specified in a separate protocol. Formal study-quality appraisal is not part of scoping-review reporting and will be declared in a dedicated protocol should a domain come to support a thesis. PRISMA-ScR is under revision, with no final version published `[Tricco2026]`. PRISMA does not replace the method for conducting the review or the platform's acceptance criteria.
+
+The CIMO logic introduced above structures intervention and mechanism questions in studies that adopt it. DSRM and FEDS guide development and evaluation of the platform itself. A representative experiment can support evaluation of its capabilities without defining its purpose or restricting its research directions; each study retains its own research protocol.
+
 ### Research Capabilities
 
 - Assessment of wireless and backhaul communication networks for smart-electric-system applications.
@@ -158,9 +200,9 @@ The platform serves researchers, students, technical partners, network, observab
 
 ### Scope and Limits
 
-The lab is a research environment, not a production network or commercial service. Results are always constrained by their experimental environment: a simulation does not automatically equal a physical measurement, and a bench measurement does not automatically represent field behavior.
+The lab is a research environment, not a production network or commercial service. Its results are always bounded by the experimental environment in which they were obtained.
 
-The platform evolves through evidence-based increments. Resources described as planned or under evaluation must not be interpreted as available operational capability.
+The platform has evolved through increments grounded in implementation evidence. Resources described as planned or under evaluation must not be interpreted as available operational capability. Their availability may depend on management decisions or be subject to *hardware* limitations and other external conditions.
 
 ### How to Read the Environments
 
@@ -215,5 +257,25 @@ Trademarks, third-party materials, credentials, field topology, addressing, equi
 As entradas seguem a ABNT NBR 6023 e correspondem a [`docs/bibliography.bib`](docs/bibliography.bib). / Entries follow ABNT NBR 6023 and correspond to [`docs/bibliography.bib`](docs/bibliography.bib).
 
 DENYER, David; TRANFIELD, David; VAN AKEN, Joan Ernst. Developing design propositions
-through research synthesis. **Organization Studies**, v. 29, n. 3, p. 393-413, 2008.
+through research synthesis. **Organization Studies**, v. 29, n. 3, p. 393–413, 2008.
 DOI: 10.1177/0170840607088020. `[Denyer2008]`
+
+PAGE, Matthew J. et al. The PRISMA 2020 statement: an updated guideline for reporting
+systematic reviews. **BMJ**, v. 372, art. n71, 2021. DOI: 10.1136/bmj.n71. `[Page2021]`
+
+PEFFERS, Ken; TUUNANEN, Tuure; ROTHENBERGER, Marcus A.; CHATTERJEE, Samir. A design
+science research methodology for information systems research. **Journal of Management
+Information Systems**, v. 24, n. 3, p. 45–77, 2007. DOI: 10.2753/MIS0742-1222240302.
+`[Peffers2007]`
+
+TRICCO, Andrea C. et al. PRISMA extension for scoping reviews (PRISMA-ScR): checklist
+and explanation. **Annals of Internal Medicine**, v. 169, n. 7, p. 467–473, 2018.
+DOI: 10.7326/M18-0850. `[Tricco2018]`
+
+TRICCO, Andrea C. et al. Updating the PRISMA reporting guideline for scoping reviews:
+a scoping review. **Journal of Clinical Epidemiology**, v. 196, art. 112314, 2026.
+DOI: 10.1016/j.jclinepi.2026.112314. `[Tricco2026]`
+
+VENABLE, John; PRIES-HEJE, Jan; BASKERVILLE, Richard. FEDS: a framework for evaluation
+in design science research. **European Journal of Information Systems**, v. 25, n. 1,
+p. 77–89, 2016. DOI: 10.1057/ejis.2014.36. `[Venable2016]`
