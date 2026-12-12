@@ -222,20 +222,6 @@ The platform has evolved through increments grounded in implementation evidence.
 | [Como citar](CITATION.cff) | Metadados de citação do registro público. / Citation metadata for the public record. |
 | [Revisão de literatura e mapa de pesquisa](https://github.com/fsd-dantas/wireless-backhaul-smartgrid-review) | Revisão pública complementar, em inglês. / Complementary public literature review, in English. |
 
-## Acesso aos Espaços Privativos / Access to Private Workspaces
-
-Os repositórios de pesquisa e operação do laboratório são privados. O acesso é concedido mediante solicitação e triagem pelo coordenador do laboratório.
-
-The lab's research and operational repositories are private. Access is granted through a request and review by the laboratory coordinator.
-
-Há três papéis para quem vem de fora da coordenação: **pesquisador(a)**, que executa experimentos e contribui com código, dados ou documentação; **revisor(a)**, que revisa e comenta resultados e documentação sem executar experimentos; e **convidado(a)**, que acompanha e estuda o material sem participar do trabalho. / There are three roles for people outside the lab coordination: **researcher**, who runs experiments and contributes code, data, or documentation; **reviewer**, who reviews and comments on results and documentation without running experiments; and **guest**, who follows and studies the material without taking part in the work.
-
-1. Com a sua conta GitHub, abra uma [solicitação de acesso](../../issues/new?template=access-request.yml) neste repositório. Essa conta é a sua identidade no laboratório. / Using your GitHub account, open an [access request](../../issues/new?template=access-request.yml) in this repository. That account is your identity in the lab.
-2. Informe o papel pretendido, o vínculo e uma justificativa curta. / State the intended role, your affiliation, and a short justification.
-3. A coordenação confirma o vínculo por canal institucional e registra a decisão na *issue*. Quando aprovada, a conta recebe um convite do GitHub. / The coordination confirms the affiliation through an institutional channel and records the decision in the issue. If approved, the account receives a GitHub invitation.
-
-> **Privacidade / Privacy:** a solicitação abre uma *issue* pública do GitHub. O formulário não pede dados pessoais; não inclua nome completo, e-mail, telefone, documentos, credenciais, dados de rede ou dados de pesquisa não publicados. The request opens a public GitHub issue. The form asks for no personal data; do not include your full name, e-mail, phone number, documents, credentials, network details, or unpublished research data.
-
 ### Elegibilidade / Eligibility
 
 - Estudantes de pós-graduação e iniciação científica da PUC-PR com orientador(a) vinculado(a) ao laboratório. / PUC-PR graduate and undergraduate research students with an adviser affiliated with the lab.
