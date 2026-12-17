@@ -1,0 +1,61 @@
+runs.csv:
+  description: One row per run. A run is 19 load steps of 20 s on one radio hop, five of them at overload.
+  columns:
+    run: Run label, R1-R9 in execution order.
+    arm: A (downlink, queue of the access point N4) or B (uplink, queue of the remote N1).
+    direction: downlink or uplink.
+    queue: Radio whose transmit queue is under test (N4 or N1).
+    payload_bytes: UDP payload per packet (bytes); IP packet = payload + 28.
+    start_utc: Run start (UTC).
+    sent_by_generator: Packets the traffic generator reports as sent.
+    ingress_packets: Packets of the run seen on the ingress capture (before the radio).
+    egress_packets: Packets of the run seen on the egress capture (after the radio).
+    egress_only: Packets seen only at the egress (expected 0).
+    episodes_buffer_bound: Overload steps classified buffer-bound.
+    episodes_age_bound: Overload steps classified age-bound (longest wait >= 90 % of the 1500 ms age limit).
+    episodes_not_saturated: Overload steps whose offered rate was below 1.1 times the egress rate.
+    queue_pkts_little_median: Median over buffer-bound steps of the Little's law estimate (packets waiting).
+    queue_pkts_drain_median: Median over buffer-bound steps of the drain count (packets waiting).
+    mu_pps_median: Median egress rate under saturation (packets/s).
+    wait_ms_mean_median: Median of the per-step mean waiting time (ms).
+    reordered: Delivered packets that left after a higher sequence number, summed over overload steps.
+    clock_points: Probe steps used in the clock-offset fit.
+    drift_ppb: Fitted drift between the two capture clocks (ns per s).
+    probe_wait_ms_max: Largest median wait of a probe step after its settling time (ms); near 0 means the queue emptied.
+    check_*: Pre-registered validity checks, 1 = passed.
+    valid_strict: 1 if the run passes every pre-registered check.
+episodes.csv:
+  description: One row per overload step (episode).
+  columns:
+    run: Run label (runs.csv).
+    step: Load step index within the run.
+    bound: buffer, age or not_saturated.
+    offered_pps: Offered rate on the ingress wire, steady part (packets/s).
+    mu_pps: Delivered rate, steady part (packets/s).
+    sent: Packets of the step on the ingress capture.
+    delivered: Packets of the step on the egress capture.
+    lost: sent - delivered.
+    loss_pct: Loss of the step (%).
+    loss_runs: Runs of consecutive lost sequence numbers.
+    reordered: Delivered packets that left after a higher sequence number.
+    wait_ms_mean: Mean waiting time above an empty-queue pass (ms); also p50, p95 and max.
+    queue_pkts_little: mu x mean wait (packets waiting).
+    queue_pkts_drain: Packets of the step that left after the sender dropped back to probe load.
+    foreign_ingress: Frames of other traffic on the ingress capture during the step.
+    foreign_egress: Frames of other traffic on the egress capture during the step.
+    mgmt_frames: In-band management frames that crossed the same queue during the step.
+counters.csv:
+  description: Change of radio and switch counters over each run, read on the wired management path.
+  columns:
+    run: Run label (runs.csv).
+    transmitting_radio: Radio whose queue was under test.
+    lost_in_overload: Packets lost in the overload steps (episodes.csv).
+    mac_queue_full: MAC transmit-queue-full events.
+    mac_tx_fail: MAC frames failed after all attempts.
+    mac_tx_retry: MAC retransmissions.
+    mac_tx_success: MAC frames transmitted successfully.
+    ethernet_in_packets: Packets received on the radio's Ethernet port facing the sender.
+    ethernet_in_discards: Input discards on that Ethernet port.
+    radio_out_packets: Frames sent by the radio interface.
+    radio_out_discards: Output discards on the radio interface.
+    switch_ap_port_output_drops: Output drops on the switch port facing the access point.
