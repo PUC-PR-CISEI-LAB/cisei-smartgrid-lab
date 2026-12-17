@@ -4,14 +4,15 @@
 | ----------- | -------------------------------------------------------------------------------------------- |
 | Author      | Fernando Dantas — PUC-PR, CISEI Lab                                                          |
 | Execution   | 2026-12-17 (planned, same day as this record)                                                |
-| Version     | 0.1.1 — pre-registration                                                                     |
+| Version     | 0.1.2 — pre-registration                                                                     |
 | Status      | Protocol, hypotheses, decision rules and contrasts declared before data collection           |
 | Environment | Physical (radio bench), passive capture at both ends of one radio hop                        |
 
 Version 0.1 is published before the first run. Hypotheses, decision rules, the smallest
 difference treated as meaningful, and the contrasts are fixed here; results will be added
 in a later version without changing them. Any deviation will be reported as a deviation.
-Version 0.1.1 shortens the title; nothing else changes.
+Version 0.1.1 shortens the title; nothing else changes. Version 0.1.2 adds section 3.3, the
+values the simulation model uses today; hypotheses, rules and contrasts are unchanged.
 
 ---
 
@@ -125,6 +126,31 @@ interfaces, so that any other traffic is counted rather than hidden. Payload tra
 never mirrored; it is captured at the endpoint interfaces. Radio and switch counters are
 read before and after each run over the wired management path, which does not cross the
 radio.
+
+### 3.3 Simulation counterpart
+
+The laboratory's ns-3 model of this radio carries the parameters below. Each has a declared
+origin: *configuration* when it was read on the radios, *assumed* when no source documents it.
+The experiment replaces the assumed queue depth with a measured one and tests the two
+modelling choices marked with H2 and H4.
+
+| Parameter | Value in the model | Origin | How the model applies it |
+| --- | --- | --- | --- |
+| Transmit queue | 100 packets, tail drop, one queue per radio | Assumed | A packet arriving at a full queue is discarded; the depth is counted in packets (H2) |
+| Age limit | 1500 ms | Configuration (H4) | The wait is measured from queue entry; at the start of each transmission, a packet that has waited longer is discarded, including one already in retransmission |
+| Concatenation | Up to 4 packets and 600 bytes per frame | Configuration | Only packets already queued when the medium is granted, in order, with the same next hop; a packet larger than the limit goes alone; the radio does not wait to fill a frame |
+| Delimiter per concatenated packet | 2 bytes | Assumed | The format is not documented |
+| Attempts per frame and hop | 8 (1 transmission + 7 retransmissions) | Configuration | The frame is discarded after the last failed attempt |
+| Fragmentation threshold | 800 bytes | Configuration | A larger frame is discarded and counted; fragmentation is not modelled |
+| Per-frame MAC overhead | 24 bytes | Assumed | Added to every frame on the air, concatenated or not |
+| Dwell | 100 ms | Configuration | A frame does not cross a channel change |
+| Arbitration among radios with queued frames | Round robin | Assumed | Alternative: service in order of arrival |
+
+A calibration of this model against bench delay and loss fitted the queue at 13 to 17
+packets, but that value was not adopted: the model still carries the assumed 100. A second,
+open ns-3 module for the same class of radio, under development by the author, has the
+same two parameters, queue depth and age limit, with no values yet; this experiment
+supplies them.
 
 ## 4. Protocol
 
