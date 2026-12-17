@@ -3,16 +3,17 @@
 | Field       | Value                                                                                        |
 | ----------- | -------------------------------------------------------------------------------------------- |
 | Author      | Fernando Dantas — PUC-PR, CISEI Lab                                                          |
-| Execution   | 2026-12-17 (planned, same day as this record)                                                |
-| Version     | 0.1.2 — pre-registration                                                                     |
-| Status      | Protocol, hypotheses, decision rules and contrasts declared before data collection           |
+| Execution   | 2026-12-17, 07:03Z–08:53Z (nine runs)                                                        |
+| Version     | 0.2 — results                                                                                |
+| Status      | Sections 1–6 declared before data collection and unchanged; results in sections 7–10         |
 | Environment | Physical (radio bench), passive capture at both ends of one radio hop                        |
 
 Version 0.1 is published before the first run. Hypotheses, decision rules, the smallest
 difference treated as meaningful, and the contrasts are fixed here; results will be added
 in a later version without changing them. Any deviation will be reported as a deviation.
 Version 0.1.1 shortens the title; nothing else changes. Version 0.1.2 adds section 3.3, the
-values the simulation model uses today; hypotheses, rules and contrasts are unchanged.
+values the simulation model uses today; hypotheses, rules and contrasts are unchanged. Version 0.2
+adds the results (sections 7–10) and the data package; sections 1–6 are unchanged.
 
 ---
 
@@ -267,6 +268,108 @@ resolution of the estimates (about 1 packet) and comparable to the concatenation
   repeated at a higher load or reported as such.
 - **Generalization.** The result holds for this radio configuration and modem rate. Other
   rates, firmware versions or concatenation settings are other conditions.
+
+## 7. Execution record
+
+All nine runs of arms A and B were executed on 2026-12-17 between 07:03Z and 08:53Z, in the
+declared order, with no other payload traffic on the bench. Arm C was not run: it was conditional
+on an age-bound result, which did not occur. Arm D, optional, was not run.
+
+| Run | Arm | Queue | Payload (bytes) | Q, Little's law | Q, drain | Egress (packets/s) | Mean wait (ms) | Passes every check |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| R1 | A | N4 | 200 | 17.5 | 18 | 101 | 174 | yes |
+| R2 | A | N4 | 700 | 16.6 | 17 | 44 | 389 | no |
+| R3 | A | N4 | 80 | 16.9 | 19 | 137 | 123 | no |
+| R4 | A | N4 | 500 | 17.1 | 16 | 56 | 303 | yes |
+| R5 | A | N4 | 200 | 17.6 | 18 | 101 | 174 | no |
+| R6 | B | N1 | 200 | 18.9 | 21 | 193 | 98 | no |
+| R7 | B | N1 | 700 | 17.8 | 18 | 58 | 305 | no |
+| R8 | B | N1 | 80 | 22.2 | 21 | 432 | 51 | no |
+| R9 | B | N1 | 500 | 17.8 | 18 | 75 | 236 | no |
+
+Q values are medians over the five overload steps of each run. Every one of the 45 overload steps
+was saturated and buffer-bound. In every run:
+
+- no packet appeared only at the egress;
+- the captures dropped no packet;
+- the clock fit used 14 probe steps;
+- the probe waits returned to the empty-queue level, at most 1.1 ms.
+
+Section 9 explains why seven runs fail a check.
+
+## 8. Results
+
+**The radio holds 17 packets waiting in its transmit queue, counted in packets, not bytes.** With
+the frame in service, the queue is 17 to 21 packets. It fills long before the age limit discards
+anything: the longest wait in 45 overload steps was 442 ms, against 1500 ms.
+
+The declared rules leave two runs that pass every check, R1 and R4. They are the primary result.
+The analysis of all nine runs is reported beside them as a sensitivity analysis, and no
+conclusion changes between the two.
+
+| | Primary (R1, R4) | All runs |
+| --- | --- | --- |
+| H1 — the queue fills before the age limit | Supported: 10/10 steps buffer-bound | Supported: 45/45 |
+| H2 — counted in packets | Supported: CV 0.013 in packets, 0.386 in bytes | Supported: arm A 0.021 against 0.611; arm B 0.093 against 0.573 |
+| H3 — discards in the MAC queue | Not supported | Not supported |
+| H4 — same age limit on all radios | Supported (read before the campaign) | — |
+| Calibration, 15 ± 3 packets | Confirmed: median 17.3 | Confirmed: arm A 17.1 |
+| Assumed value, 100 packets | Rejected: Q + 4 ≈ 21 < 50 | Rejected |
+| Access point against remote | Not assessable: no uplink run passes every check | No difference: 18.4 − 17.1 = 1.3 < 3 |
+| DSCP 46 against DSCP 0 | Not run | — |
+
+**H3, and what replaces it.** Between 10 894 and 213 650 packets per run were lost inside the
+transmitting radio during the overload steps. The radio's Ethernet port counted every one of them
+in. None of these counters moved in any of the nine runs:
+
+- the MAC queue-full counter;
+- the radio interface's output discards;
+- the MAC transmit failures.
+
+On the access point, the Ethernet input discards grew by a constant 20 to 21 per run, unrelated
+to the load; on the remote they did not grow at all. The radio discards congestion traffic
+without reporting it in any counter it exposes. Its own management therefore cannot see this
+loss, which shows only from outside the radio: traffic counted on the wire, or loss measured at
+the endpoints.
+
+**Observations outside the hypotheses:**
+
+- In some overload steps the radio drained about three times faster than in the others (345
+  against 101 packets/s at 200 bytes downlink). The wait shrank in the same proportion, and Q
+  stayed at 17.5. A fixed packet-count buffer served at two rates behaves exactly this way. What
+  sets the rate was not studied.
+- The remote drained faster than the access point: 193 against 101 packets/s at 200 bytes, and
+  432 against 137 at 80 bytes.
+- Concatenation is visible in the counters: at 200 bytes downlink the radio sent about 2.9
+  packets per frame on the air.
+
+**For the simulation model (section 3.3).** The measured value replaces the assumed one: the
+queue holds 17 waiting packets, counted in packets. The model removes the packets of a frame from
+the queue when its transmission starts, which matches what the measurement counts. The age limit
+of 1500 ms is confirmed and does not act at these loads.
+
+## 9. Deviations from the protocol
+
+- **Generator count.** In seven runs the traffic generator counted more packets as sent than
+  appeared on the ingress wire: from 3 to 6 543, at most 2.7 % at 2 344 packets/s. The captures
+  dropped nothing, so these packets never left the sending host. The estimates use only packets
+  seen on the wire, and the offered rate is measured there, so the shortfall does not bias them.
+  The declared rule nevertheless excludes these runs, and it was applied as written.
+- **Estimator agreement.** In R3 and R6 the two estimates differ by 2.06 and 2.07 packets, just
+  over the declared 2-packet limit. With 80-byte packets the drain count scatters more, because
+  the frame in service holds up to four packets.
+- **Reordering.** R5 and R8 reordered 2 and 6 packets out of about 20 000 delivered.
+- **Bench state.** Background loads unrelated to this study were stopped before the first run.
+  In-band network management kept running and was counted, as declared.
+- **Capture window.** Captures covered 540 s per run instead of the planned 440 s, to absorb
+  set-up delays found in a rehearsal; the load profile did not change.
+
+## 10. Data
+
+The run, overload-step and counter tables are published as
+[`data/cisei-radio-queue-depth/v0.1.0/`](../../data/cisei-radio-queue-depth/v0.1.0/), with a codebook
+and a manifest of SHA-256 hashes. The packet captures and the per-packet tables are retained by
+the laboratory.
 
 ## References
 

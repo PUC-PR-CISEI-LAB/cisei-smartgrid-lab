@@ -1,0 +1,10 @@
+run,transmitting_radio,lost_in_overload,mac_queue_full,mac_tx_fail,mac_tx_retry,mac_tx_success,ethernet_in_packets,ethernet_in_discards,radio_out_packets,radio_out_discards,switch_ap_port_output_drops
+R1,N4,48959,0,0,21,5681,68865,20,6121,0,0
+R2,N4,11781,0,0,9,3945,21587,20,3364,0,0
+R3,N4,213650,0,0,10,718,236946,21,10604,0,0
+R4,N4,17396,0,0,17,4605,28724,20,3636,0,0
+R5,N4,48530,0,0,10,5774,68408,20,6207,0,0
+R6,N1,44342,0,0,25,14947,82742,0,5321,0,0
+R7,N1,10894,0,0,10,8638,35709,0,2796,0,0
+R8,N1,187131,0,0,33,23233,255554,0,10341,0,0
+R9,N1,17481,0,0,8,9266,42876,0,2856,0,0

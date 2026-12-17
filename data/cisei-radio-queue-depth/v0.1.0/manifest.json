@@ -1,0 +1,44 @@
+{
+ "dataset_id": "cisei-radio-queue-depth",
+ "version": "0.1.0",
+ "license": "CC-BY-4.0",
+ "generated_at_utc": "2026-12-17T10:26:09Z",
+ "runs": {
+  "start": "2026-12-17T07:03:27Z",
+  "end": "2026-12-17T08:53:08Z",
+  "count": 9
+ },
+ "withheld": [
+  {
+   "what": "packet captures and per-packet tables",
+   "reason": "retained by the laboratory"
+  }
+ ],
+ "transformations": [
+  "runs labelled R1-R9 in execution order",
+  "radios renamed to public nodes N1-N6",
+  "start times converted to UTC"
+ ],
+ "files": {
+  "codebook.yaml": {
+   "sha256": "fce276abdb9ee5151643f65069451a8ca6813094d50c1bc243bc4fbe5e646280",
+   "rows": null
+  },
+  "counters.csv": {
+   "sha256": "79fce2d3536100c759b817db3393581432c6587a7a1bd11113e2dec5530c2b3a",
+   "rows": 9
+  },
+  "episodes.csv": {
+   "sha256": "b210de6dee60deb12131c54a1eb3279e585254472c610307f7ed4000dcd53998",
+   "rows": 45
+  },
+  "README.md": {
+   "sha256": "97097aca0fb926cac1a06d065edce92d176681c8ecdf61794441d7058a71f03c",
+   "rows": null
+  },
+  "runs.csv": {
+   "sha256": "ea3ed16b01c70783ceb356c47d6d6dad6ddc8d040c0fe0f6b8592dbe50672222",
+   "rows": 9
+  }
+ }
+}
