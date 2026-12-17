@@ -1,16 +1,17 @@
-# Transmit-Queue Depth of a 900 MHz FHSS Radio, Measured from the Wire
+# Transmit-Queue Depth of a 900 MHz FHSS Radio
 
 | Field       | Value                                                                                        |
 | ----------- | -------------------------------------------------------------------------------------------- |
 | Author      | Fernando Dantas — PUC-PR, CISEI Lab                                                          |
 | Execution   | 2026-12-17 (planned, same day as this record)                                                |
-| Version     | 0.1 — pre-registration                                                                       |
+| Version     | 0.1.1 — pre-registration                                                                     |
 | Status      | Protocol, hypotheses, decision rules and contrasts declared before data collection           |
 | Environment | Physical (radio bench), passive capture at both ends of one radio hop                        |
 
 Version 0.1 is published before the first run. Hypotheses, decision rules, the smallest
 difference treated as meaningful, and the contrasts are fixed here; results will be added
 in a later version without changing them. Any deviation will be reported as a deviation.
+Version 0.1.1 shortens the title; nothing else changes.
 
 ---
 
