@@ -1,0 +1,14 @@
+' Árvore de saltos da topologia T4 (docs/experiments/scada-service-margin-900mhz-2026-11-19.md).
+' AP = ponto de acesso; RM = remoto; SAF = repetidor store-and-forward.
+top to bottom direction
+rectangle "<b>N4</b> — AP" as N4 #OI_BLUE;text:FFFFFF
+rectangle "<b>N2</b> — RM (1 hop)" as N2 #OI_SKY;text:ON_ACCENT
+card "<b>N5</b> — SAF (1 hop)" as N5
+rectangle "<b>N1</b> — RM (2 hops)" as N1 #OI_SKY;text:ON_ACCENT
+card "<b>N3</b> — SAF (2 hops)" as N3
+rectangle "<b>N6</b> — RM (3 hops)" as N6 #OI_SKY;text:ON_ACCENT
+N4 --> N2
+N4 --> N5
+N5 --> N1
+N5 --> N3
+N3 --> N6

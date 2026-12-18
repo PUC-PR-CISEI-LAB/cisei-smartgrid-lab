@@ -4,63 +4,25 @@
 > Grafo das notas da base de conhecimento e de suas ligações tipadas. O mapa é
 > derivado dos metadados de cada nota; para alterá-lo, edite a nota e regenere.
 
-```mermaid
-flowchart LR
-    subgraph foundations["Fundamentos"]
-        smart_grid_communications("Comunicações para sistemas elétricos inteligentes")
-    end
-    subgraph experimentation["Experimentação"]
-        ablation(["Ablação e atribuição de contribuição"])
-        experimental_environments("Ambientes físicos, virtuais, emulados e simulados")
-        research_question_to_evidence("Da pergunta de pesquisa à evidência")
-    end
-    subgraph data_and_evidence["Dados e evidência"]
-        observability_and_provenance("Observabilidade, qualidade de dados e proveniência")
-    end
-    subgraph intelligence["Inteligência e autonomia"]
-        progressive_autonomy("Automação progressiva e autonomia responsável")
-    end
-    subgraph networking["Redes"]
-        network_quality("Qualidade de rede: atraso, variação, perda e disponibilidade")
-        private_lte("LTE privada como rede de missão crítica")
-        programmable_infrastructure("Infraestrutura programável: SDN, NFV e automação")
-    end
-    subgraph security["Segurança"]
-        defense_in_depth("Segurança em experimentos de tecnologia operacional")
-    end
-    ablation -->|pressupõe| research_question_to_evidence
-    ablation ==>|avalia| progressive_autonomy
-    ablation -.-|relaciona-se| experimental_environments
-    ablation -.-|relaciona-se| observability_and_provenance
-    defense_in_depth -.-|relaciona-se| observability_and_provenance
-    defense_in_depth -.-|relaciona-se| private_lte
-    defense_in_depth -.-|relaciona-se| programmable_infrastructure
-    defense_in_depth -.-|relaciona-se| progressive_autonomy
-    defense_in_depth -.-|relaciona-se| smart_grid_communications
-    experimental_environments -.-|relaciona-se| network_quality
-    experimental_environments -.-|relaciona-se| observability_and_provenance
-    experimental_environments -.-|relaciona-se| private_lte
-    experimental_environments -.-|relaciona-se| research_question_to_evidence
-    experimental_environments -.-|relaciona-se| smart_grid_communications
-    network_quality -.-|relaciona-se| observability_and_provenance
-    network_quality -.-|relaciona-se| private_lte
-    network_quality -.-|relaciona-se| programmable_infrastructure
-    network_quality -.-|relaciona-se| smart_grid_communications
-    observability_and_provenance -.-|relaciona-se| progressive_autonomy
-    observability_and_provenance -.-|relaciona-se| research_question_to_evidence
-    observability_and_provenance -.-|relaciona-se| smart_grid_communications
-    programmable_infrastructure -.-|relaciona-se| progressive_autonomy
-    progressive_autonomy -.-|relaciona-se| research_question_to_evidence
-```
+<p align="center">
+  <picture class="github-mode-only">
+    <source media="(prefers-color-scheme: dark)" srcset="../assets/img/concept-map-dark.svg">
+    <img src="../assets/img/concept-map-light.svg" alt="Mapa de conceitos: notas da base de conhecimento agrupadas por domínio e suas ligações tipadas">
+  </picture>
+  <img class="obsidian-light-only" width="0" height="0" src="../assets/img/concept-map-light.svg" alt="Mapa de conceitos: notas da base de conhecimento agrupadas por domínio e suas ligações tipadas">
+  <img class="obsidian-dark-only" width="0" height="0" src="../assets/img/concept-map-dark.svg" alt="Mapa de conceitos: notas da base de conhecimento agrupadas por domínio e suas ligações tipadas">
+</p>
+
+Fonte: [_concept-map.iuml](../assets/src/_concept-map.iuml)
 
 ## Legenda
 
 | Forma | Tipo de nota |
 | --- | --- |
-| contorno arredondado | Panorama de um domínio |
+| cartão | Panorama de um domínio |
 | retângulo | Conceito |
 | cápsula | Método |
-| retângulo de borda dupla | Tecnologia |
+| retângulo empilhado | Tecnologia |
 
 | Ligação | Leitura |
 | --- | --- |
@@ -70,6 +32,8 @@ flowchart LR
 | `evaluates` — avalia | O método A é usado para avaliar B. |
 | `alternative_to` — alternativa a | A e B resolvem o mesmo problema por caminhos distintos. |
 | `related` — relaciona-se | Relação fraca, sem semântica adicional. |
+
+No diagrama, a ligação `related` é a linha tracejada sem rótulo; as demais trazem o rótulo da tabela.
 
 ## Índice
 

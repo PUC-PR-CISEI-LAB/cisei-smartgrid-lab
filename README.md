@@ -44,7 +44,7 @@ Wireless backhaul networks connect distributed assets to operational centers. Pl
   </picture>
 </p>
 
-<p align="center"><sub>Fonte: <a href="docs/assets/src/experimental-environments-light.puml">PlantUML claro</a> · <a href="docs/assets/src/experimental-environments-dark.puml">PlantUML escuro</a></sub></p>
+<p align="center"><sub>Fonte: <a href="docs/assets/src/_experimental-environments.iuml">PlantUML</a></sub></p>
 
 O diagrama mostra como uma pergunta de pesquisa pode se tornar um cenário configurável, sendo executada em um ou mais ambientes experimentais e produzindo observações, dados rastreáveis e análises que sustentam decisões responsáveis. Experimentos híbridos combinam explicitamente dois ou mais ambientes primários em uma mesma execução — por exemplo, equipamentos e enlaces físicos com funções virtualizadas, emulação controlada ou modelos simulados — mantendo claras as fronteiras, as interfaces e os limites de validade de cada parte do resultado.
 

@@ -1,0 +1,16 @@
+' Laço de automação de rede (wiki: networking/programmable-infrastructure).
+left to right direction
+rectangle "Observar" as O
+rectangle "Analisar" as A
+rectangle "Planejar" as P
+rectangle "Executar" as E
+rectangle "Verificar" as V
+rectangle "Política e limites" as POL #OI_YELLOW;text:ON_ACCENT
+O --> A
+A --> P
+P --> E
+E --> V
+V --> O
+POL -- A
+POL -- P
+POL -- E

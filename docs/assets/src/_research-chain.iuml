@@ -1,0 +1,17 @@
+' Cadeia experimental (wiki: experimentation/research-question-to-evidence).
+left to right direction
+rectangle "Pergunta" as Q
+rectangle "Hipótese" as H
+rectangle "Cenário e\nvariáveis" as S
+rectangle "Plano de\nmedição" as P
+rectangle "Execução\nidentificada" as X
+rectangle "Dados e\nevidências" as R #OI_SKY;text:ON_ACCENT
+rectangle "Análise" as I
+rectangle "Conclusão\nlimitada" as C
+Q --> H
+H --> S
+S --> P
+P --> X
+X --> R
+R --> I
+I --> C

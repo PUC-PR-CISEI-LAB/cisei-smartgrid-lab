@@ -1,0 +1,6 @@
+' SPDX-License-Identifier: CC-BY-4.0
+@startuml progressive-autonomy-loop-light
+!$DARK = %false()
+!include _theme.iuml
+!include _progressive-autonomy-loop.iuml
+@enduml

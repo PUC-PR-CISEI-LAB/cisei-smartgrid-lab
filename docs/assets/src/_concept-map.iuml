@@ -1,0 +1,54 @@
+' SPDX-License-Identifier: CC-BY-4.0
+' Gerado por docs/assets/src/render_concept_map.py a partir dos metadados das notas.
+' Não editar manualmente.
+top to bottom direction
+<style>
+document {
+  Margin 22 10 10 10
+}
+</style>
+package "Fundamentos" as foundations {
+  card "Comunicações para sistemas elétricos inteligentes" as smart_grid_communications
+}
+package "Experimentação" as experimentation {
+  storage "Ablação e atribuição de contribuição" as ablation
+  card "Ambientes físicos, virtuais, emulados e simulados" as experimental_environments
+  card "Da pergunta de pesquisa à evidência" as research_question_to_evidence
+}
+package "Dados e evidência" as data_and_evidence {
+  card "Observabilidade, qualidade de dados e proveniência" as observability_and_provenance
+}
+package "Inteligência e autonomia" as intelligence {
+  card "Automação progressiva e autonomia responsável" as progressive_autonomy
+}
+package "Redes" as networking {
+  card "Qualidade de rede: atraso, variação, perda e disponibilidade" as network_quality
+  card "LTE privada como rede de missão crítica" as private_lte
+  card "Infraestrutura programável: SDN, NFV e automação" as programmable_infrastructure
+}
+package "Segurança" as security {
+  card "Segurança em experimentos de tecnologia operacional" as defense_in_depth
+}
+ablation --> research_question_to_evidence : pressupõe
+ablation -[bold]-> progressive_autonomy : avalia
+ablation .. experimental_environments
+ablation .. observability_and_provenance
+defense_in_depth .. observability_and_provenance
+defense_in_depth .. private_lte
+defense_in_depth .. programmable_infrastructure
+defense_in_depth .. progressive_autonomy
+defense_in_depth .. smart_grid_communications
+experimental_environments .. network_quality
+experimental_environments .. observability_and_provenance
+experimental_environments .. private_lte
+experimental_environments .. research_question_to_evidence
+experimental_environments .. smart_grid_communications
+network_quality .. observability_and_provenance
+network_quality .. private_lte
+network_quality .. programmable_infrastructure
+network_quality .. smart_grid_communications
+observability_and_provenance .. progressive_autonomy
+observability_and_provenance .. research_question_to_evidence
+observability_and_provenance .. smart_grid_communications
+programmable_infrastructure .. progressive_autonomy
+progressive_autonomy .. research_question_to_evidence

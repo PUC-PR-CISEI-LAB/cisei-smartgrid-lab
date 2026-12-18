@@ -1,0 +1,77 @@
+' SPDX-License-Identifier: CC-BY-4.0
+' Tema comum às variantes clara e escura dos diagramas deste repositório.
+'
+' Cada diagrama tem um corpo único, _nome.iuml, e duas fontes curtas,
+' nome-light.puml e nome-dark.puml, que apenas definem a variável DARK
+' (falso na clara, verdadeiro na escura) e incluem este tema e o corpo.
+'
+' Cores de destaque: paleta Okabe-Ito, legível nos tipos comuns de daltonismo.
+' Os valores não levam '#': o sustenido entra no ponto de uso (ex.: #OI_BLUE).
+!define OI_ORANGE E69F00
+!define OI_SKY 56B4E9
+!define OI_GREEN 009E73
+!define OI_YELLOW F0E442
+!define OI_BLUE 0072B2
+!define OI_VERMILION D55E00
+!define OI_PURPLE CC79A7
+' Texto sobre os destaques claros (laranja, azul-céu, verde, amarelo, roxo).
+!define ON_ACCENT 000000
+!pragma layout smetana
+
+!if ($DARK == %true())
+!$FG = "#F2F2F2"
+!$LINE = "#BFBFBF"
+!$GROUP = "#808080"
+!else
+!$FG = "#1A1A1A"
+!$LINE = "#1A1A1A"
+!$GROUP = "#808080"
+!endif
+
+skinparam backgroundColor transparent
+skinparam shadowing false
+skinparam roundCorner 10
+skinparam defaultFontName Arial
+skinparam defaultFontColor $FG
+skinparam ArrowColor #808080
+skinparam ArrowThickness 2
+skinparam ArrowFontColor $FG
+skinparam ArrowFontSize 11
+skinparam padding 8
+
+skinparam rectangle {
+  BorderColor $LINE
+  BorderThickness 2
+  FontColor $FG
+  BackgroundColor transparent
+}
+skinparam card {
+  BorderColor $LINE
+  BorderThickness 2
+  FontColor $FG
+  BackgroundColor transparent
+}
+skinparam storage {
+  BorderColor $LINE
+  BorderThickness 2
+  FontColor $FG
+  BackgroundColor transparent
+}
+skinparam collections {
+  BorderColor $LINE
+  BorderThickness 2
+  FontColor $FG
+  BackgroundColor transparent
+}
+skinparam package {
+  BorderColor $GROUP
+  BorderThickness 2
+  FontColor $FG
+  FontStyle bold
+  BackgroundColor transparent
+}
+skinparam frame {
+  BorderColor $GROUP
+  FontColor $FG
+  BackgroundColor transparent
+}

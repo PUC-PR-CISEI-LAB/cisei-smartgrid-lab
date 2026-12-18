@@ -32,21 +32,16 @@ O modelo MAPE-K organiza sistemas autonômicos em monitorar, analisar, planejar 
 executar, apoiados por conhecimento compartilhado. Para pesquisa responsável, é útil
 explicitar ainda autorização, verificação e reversão:
 
-```mermaid
-flowchart LR
-    M[Monitorar] --> A[Analisar]
-    A --> P[Planejar]
-    P --> U{Autorizar}
-    U -->|permitido| E[Executar]
-    U -->|não permitido| H[Encaminhar ao humano]
-    E --> V[Verificar]
-    V -->|efeito esperado| M
-    V -->|violação| R[Interromper ou reverter]
-    R --> M
-    K[Conhecimento, política e evidência] --- A
-    K --- P
-    K --- U
-```
+<p align="center">
+  <picture class="github-mode-only">
+    <source media="(prefers-color-scheme: dark)" srcset="../../assets/img/progressive-autonomy-loop-dark.svg">
+    <img src="../../assets/img/progressive-autonomy-loop-light.svg" alt="Laço de autonomia: monitorar, analisar, planejar, autorizar, executar ou encaminhar ao humano, verificar e interromper ou reverter">
+  </picture>
+  <img class="obsidian-light-only" width="0" height="0" src="../../assets/img/progressive-autonomy-loop-light.svg" alt="Laço de autonomia: monitorar, analisar, planejar, autorizar, executar ou encaminhar ao humano, verificar e interromper ou reverter">
+  <img class="obsidian-dark-only" width="0" height="0" src="../../assets/img/progressive-autonomy-loop-dark.svg" alt="Laço de autonomia: monitorar, analisar, planejar, autorizar, executar ou encaminhar ao humano, verificar e interromper ou reverter">
+</p>
+
+Fonte: [_progressive-autonomy-loop.iuml](../../assets/src/_progressive-autonomy-loop.iuml)
 
 O “conhecimento” inclui topologia, estado observado, modelos, políticas, histórico e
 incerteza. Se essas fontes estão desatualizadas ou contraditórias, a decisão deve
